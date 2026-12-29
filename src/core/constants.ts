@@ -96,7 +96,7 @@ export const LAYOUT = {
 } as const;
 
 export const MESSAGES = {
-    RESET_CONFIRMATION: 'Are you sure you want to reset ALL SETTINGS to factory default? This will reload the page.',
-    LAYOUT_SAVED: (mode: string): string => `${mode} layout saved!`,
-    LAYOUT_NOT_FOUND: (mode: string): string => `No saved ${mode} layout found.`,
+    RESET_CONFIRMATION: '確定要將所有設定重設為預設值嗎？頁面將會重新整理。',
+    LAYOUT_SAVED: (mode: string): string => `已儲存${mode}版面！`,
+    LAYOUT_NOT_FOUND: (mode: string): string => `找不到已儲存的${mode}版面。`,
 } as const;

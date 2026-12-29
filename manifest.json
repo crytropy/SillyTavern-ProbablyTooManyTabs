@@ -1,14 +1,14 @@
 {
-    "display_name": "ProbablyTooManyTabs",
+    "display_name": "ProbablyTooManyTabs（繁中）",
     "loading_order": 101,
     "js": "dist/index.js",
     "css": "style.css",
     "author": "icefog72",
     "version": "0.14.1",
-    "homePage": "https://github.com/IceFog72/SillyTavern-ProbablyTooManyTabs",
+    "homePage": "https://github.com/crytropy/SillyTavern-ProbablyTooManyTabs",
     "auto_update": true,
     "minimum_client_version": "1.18.0",
-    "description": "PTMT UI Tab Manager",
+    "description": "PTMT 介面分頁管理器（繁體中文版）",
     "hooks": {
         "activate": "onActivate",
         "install": "onInstall",

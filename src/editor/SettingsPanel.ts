@@ -18,7 +18,7 @@ export function createSettingsPanel(manager: LayoutManager): HTMLDivElement {
     const settingCheckboxes = new Map<string, HTMLInputElement>();
 
     const topSection = el('div', { className: 'ptmt-settings-top-section' });
-    const globalSettings = el('fieldset', { className: 'ptmt-settings-fieldset ptmt-layout-settings' }, el('legend', {}, 'Global Layout'));
+    const globalSettings = el('fieldset', { className: 'ptmt-settings-fieldset ptmt-layout-settings' }, el('legend', {}, '全域版面'));
     const globalGrid = el('div', { className: 'ptmt-settings-grid' });
     globalSettings.appendChild(globalGrid);
 
@@ -36,7 +36,7 @@ export function createSettingsPanel(manager: LayoutManager): HTMLDivElement {
                     const refs = appApi._refs();
                     const colEl = refs[`${colName}Body`];
                     if (colEl && colEl.querySelector('[data-source-id="ptmt-settings-wrapper-content"]')) {
-                        alert('Cannot hide this column because it contains the Layout Settings tab. Move the tab to another column first.');
+                        alert('無法隱藏此欄位，因為它包含「版面設定」分頁。請先將該分頁移動至其他欄位。');
                         target.checked = true;
                         return;
                     }
@@ -74,7 +74,7 @@ export function createSettingsPanel(manager: LayoutManager): HTMLDivElement {
                 type: 'text',
                 value: settings.get(key),
                 className: 'text_pole textarea_compact ptmt-vs-avatar-input',
-                title: 'Valid CSS units: px, vh, vw, %, em, rem, vmin, vmax',
+                title: '有效的 CSS 單位：px、vh、vw、%、em、rem、vmin、vmax',
             });
             const validateCss = (val: string): boolean => /^-?\d*\.?\d+\s*(?:px|vh|vw|%|em|rem|vmin|vmax)$/i.test(val.trim());
 
@@ -99,7 +99,7 @@ export function createSettingsPanel(manager: LayoutManager): HTMLDivElement {
                 min: '0.1',
                 max: '5',
                 className: 'text_pole textarea_compact ptmt-vs-avatar-input',
-                title: 'Multiplier (0.1 – 5)',
+                title: '縮放倍率（0.1 – 5）',
             });
 
             inp.addEventListener('change', (e) => {
@@ -125,30 +125,30 @@ export function createSettingsPanel(manager: LayoutManager): HTMLDivElement {
         const chatSection = el('div', { className: 'ptmt-vs-section' },
             el('h4', { className: 'ptmt-vs-section-title' },
                 el('i', { className: 'fa-solid fa-images ptmt-small-icon' }),
-                'Chat Messages (Big Avatars)',
+                '聊天訊息（大頭像模式）',
             ),
-            createField('Height (base)', createDimensionInput('Height (base)', 'avatarBaseHeight')),
-            createField('Width (base)', createDimensionInput('Width (base)', 'avatarBaseWidth')),
-            createField('Scale Width', createFactorInput('Scale Width', 'avatarScaleWidth')),
-            createField('Scale Height', createFactorInput('Scale Height', 'avatarScaleHeight')),
+            createField('基準高度', createDimensionInput('基準高度', 'avatarBaseHeight')),
+            createField('基準寬度', createDimensionInput('基準寬度', 'avatarBaseWidth')),
+            createField('寬度倍率', createFactorInput('寬度倍率', 'avatarScaleWidth')),
+            createField('高度倍率', createFactorInput('高度倍率', 'avatarScaleHeight')),
         );
 
         const normalSection = el('div', { className: 'ptmt-vs-section' },
             el('h4', { className: 'ptmt-vs-section-title' },
                 el('i', { className: 'fa-solid fa-comments ptmt-small-icon' }),
-                'Chat Messages (Normal)',
+                '聊天訊息（一般模式）',
             ),
-            createField('Avatar Size', createDimensionInput('Avatar Size', 'normalAvatarSize')),
+            createField('頭像大小', createDimensionInput('頭像大小', 'normalAvatarSize')),
         );
 
         const charListSection = el('div', { className: 'ptmt-vs-section' },
             el('h4', { className: 'ptmt-vs-section-title' },
                 el('i', { className: 'fa-solid fa-people-group ptmt-small-icon' }),
-                'Character List',
+                '角色列表',
             ),
-            createField('Avatar Width', createDimensionInput('Avatar Width', 'charListAvatarWidth')),
-            createField('Avatar Height', createDimensionInput('Avatar Height', 'charListAvatarHeight')),
-            createField('Scale', createFactorInput('Scale', 'charListAvatarScale')),
+            createField('頭像寬度', createDimensionInput('頭像寬度', 'charListAvatarWidth')),
+            createField('頭像高度', createDimensionInput('頭像高度', 'charListAvatarHeight')),
+            createField('縮放倍率', createFactorInput('縮放倍率', 'charListAvatarScale')),
         );
 
         const resetBtn = el('button', {
@@ -156,7 +156,7 @@ export function createSettingsPanel(manager: LayoutManager): HTMLDivElement {
             type: 'button',
         },
         el('i', { className: 'fa-solid fa-rotate-right ptmt-small-icon' }),
-        'Reset All',
+        '全部重設',
         );
 
         const closeBtn = el('button', {
@@ -164,7 +164,7 @@ export function createSettingsPanel(manager: LayoutManager): HTMLDivElement {
             type: 'button',
         },
         el('i', { className: 'fa-solid fa-check ptmt-small-icon' }),
-        'Close',
+        '關閉',
         );
 
         const footer = el('div', { className: 'ptmt-vs-footer' }, resetBtn, closeBtn);
@@ -176,7 +176,7 @@ export function createSettingsPanel(manager: LayoutManager): HTMLDivElement {
         el('div', { className: 'ptmt-vs-content' },
             el('h3', { className: 'ptmt-vs-title' },
                 el('i', { className: 'fa-solid fa-image ptmt-small-icon' }),
-                'Avatar Size Settings',
+                '頭像尺寸設定',
             ),
             chatSection,
             normalSection,
@@ -207,7 +207,7 @@ export function createSettingsPanel(manager: LayoutManager): HTMLDivElement {
 
     const avatarDialogBtn = el('button', {
         className: 'menu_button interactable ptmt-button-compact',
-    }, 'Avatar Sizes');
+    }, '頭像尺寸');
     avatarDialogBtn.addEventListener('click', openAvatarDialog);
 
     // Background color picker (fallback matches defaultSettings.bodyBgColor)
@@ -246,11 +246,11 @@ export function createSettingsPanel(manager: LayoutManager): HTMLDivElement {
             },
         },
         bgColorPicker,
-        el('label', { className: 'ptmt-bg-color-label' }, 'Background Color'),
+        el('label', { className: 'ptmt-bg-color-label' }, '背景顏色'),
     );
 
     // Create moveBg1ToSheld checkbox separately to control bgColorContainer visibility
-    const moveBg1Checkbox = createSettingCheckbox('Move BG under Chat', 'moveBg1ToSheld');
+    const moveBg1Checkbox = createSettingCheckbox('將背景圖移至聊天室下方', 'moveBg1ToSheld');
     const moveBg1Input = moveBg1Checkbox.querySelector<HTMLInputElement>('input')!;
 
     // Add listener to control bgColorContainer visibility
@@ -263,7 +263,7 @@ export function createSettingsPanel(manager: LayoutManager): HTMLDivElement {
         const id = 'ptmt-global-tabStripMode';
         const wrapper = el('div', { className: 'ptmt-setting-row ptmt-setting-field' });
         const select = el('select', { id, className: 'text_edit' });
-        const modes: Record<TabStripMode, string> = { normal: 'Normal', 'auto-hide': 'Auto-Hide', shy: 'Shy' };
+        const modes: Record<TabStripMode, string> = { normal: '標準', 'auto-hide': '自動隱藏', shy: '精簡隱藏' };
         Object.entries(modes).forEach(([value, label]) => {
             const opt = el('option', { value, selected: settings.get('tabStripMode') === value }, label);
             select.appendChild(opt);
@@ -275,41 +275,41 @@ export function createSettingsPanel(manager: LayoutManager): HTMLDivElement {
         select.addEventListener('change', (e) => {
             settings.update({ tabStripMode: (e.target as HTMLSelectElement).value as TabStripMode });
         });
-        const label = el('label', { for: id }, 'Tab strip mode');
+        const label = el('label', { for: id }, '分頁列模式');
         wrapper.append(label, select);
         return wrapper;
     })();
 
     globalGrid.append(
-        createSettingCheckbox('Enable Message Rail', 'messageRailEnabled'),
-        createSettingCheckbox('Auto-Open First Center Tab', 'autoOpenFirstCenterTab'),
-        createSettingCheckbox('Show Context Size Status Bar', 'showContextStatusBar'),
-        createSettingCheckbox('Show World Info Status Bar', 'showWorldInfoStatusBar'),
-        createSettingCheckbox('Sync Avatar with Expression', 'enableAvatarExpressionSync'),
-        createSettingCheckbox('Hide on resize (Chrome)', 'hideContentWhileResizing'),
-        createSettingCheckbox('Flip Tab Direction (Right/Bottom)', 'tabAlignEnd'),
-        createSettingCheckbox('Show All Tabs Button', 'showTabListButton'),
-        createSettingCheckbox('Show Maximize Button', 'showMaximizeButton'),
-        createSettingCheckbox('Show Undock Handle', 'showUndockHandle'),
+        createSettingCheckbox('啟用訊息導覽軌', 'messageRailEnabled'),
+        createSettingCheckbox('自動開啟中欄第一個分頁', 'autoOpenFirstCenterTab'),
+        createSettingCheckbox('顯示上下文用量狀態列', 'showContextStatusBar'),
+        createSettingCheckbox('顯示世界書狀態列', 'showWorldInfoStatusBar'),
+        createSettingCheckbox('同步角色頭像與表情', 'enableAvatarExpressionSync'),
+        createSettingCheckbox('調整大小時隱藏內容（Chrome 最佳化）', 'hideContentWhileResizing'),
+        createSettingCheckbox('反轉分頁方向（靠右／靠下）', 'tabAlignEnd'),
+        createSettingCheckbox('顯示「所有分頁」按鈕', 'showTabListButton'),
+        createSettingCheckbox('顯示「最大化」按鈕', 'showMaximizeButton'),
+        createSettingCheckbox('顯示「分離拖曳點」', 'showUndockHandle'),
     );
 
     // ─── Global Style Fieldset ──────────────────────────────────────────
-    const overridesFieldset = el('fieldset', { className: 'ptmt-settings-fieldset ptmt-style-settings' }, el('legend', {}, 'Global Style'));
+    const overridesFieldset = el('fieldset', { className: 'ptmt-settings-fieldset ptmt-style-settings' }, el('legend', {}, '全域樣式'));
     const overridesGrid = el('div', { className: 'ptmt-settings-grid' });
     overridesFieldset.appendChild(overridesGrid);
 
-    const overridesCheckboxForFieldset = createSettingCheckbox('Enable CSS Overrides', 'enableOverride1');
+    const overridesCheckboxForFieldset = createSettingCheckbox('啟用 CSS 樣式覆蓋', 'enableOverride1');
     overridesCheckboxForFieldset.style.gridColumn = 'span 1';
 
     const avatarRowForFieldset = el('div', {
         className: 'ptmt-setting-row ptmt-setting-sub-item ptmt-avatar-row',
     },
-    el('label', { className: 'ptmt-avatar-label' }, 'Avatar Sizes:'),
+    el('label', { className: 'ptmt-avatar-label' }, '頭像尺寸：'),
     avatarDialogBtn,
     );
     avatarRowForFieldset.style.display = settings.get('enableOverride1') ? 'flex' : 'none';
 
-    const autoContrastCheckboxForFieldset = createSettingCheckbox('Auto Contrast Text Colors', 'enableAutoContrast');
+    const autoContrastCheckboxForFieldset = createSettingCheckbox('自動調整文字對比色', 'enableAutoContrast');
     autoContrastCheckboxForFieldset.classList.add('ptmt-setting-sub-item');
     autoContrastCheckboxForFieldset.style.opacity = settings.get('enableOverride1') ? '1' : '0.5';
     autoContrastCheckboxForFieldset.style.pointerEvents = settings.get('enableOverride1') ? 'auto' : 'none';
@@ -324,8 +324,8 @@ export function createSettingsPanel(manager: LayoutManager): HTMLDivElement {
     };
     overridesCheckboxInputForFieldset.addEventListener('change', (e) => syncFieldsetVisibility((e.target as HTMLInputElement).checked));
 
-    const animCheckbox = createSettingCheckbox('Animations', 'enableAnimations');
-    const shadowCheckbox = createSettingCheckbox('Shadows', 'enableShadows');
+    const animCheckbox = createSettingCheckbox('啟用動畫效果', 'enableAnimations');
+    const shadowCheckbox = createSettingCheckbox('啟用陰影效果', 'enableShadows');
 
     // ─── UI Theme Selector ───────────────────────────────────────────────────────
     const themeSelector = el('select', {
@@ -352,7 +352,7 @@ export function createSettingsPanel(manager: LayoutManager): HTMLDivElement {
     });
 
     const themeSelectorRow = el('div', { className: 'ptmt-setting-row ptmt-setting-field' },
-        el('label', { for: 'ptmt-ui-theme-selector' }, 'UI Theme'),
+        el('label', { for: 'ptmt-ui-theme-selector' }, '介面主題'),
         themeSelector,
     );
 
@@ -364,9 +364,9 @@ export function createSettingsPanel(manager: LayoutManager): HTMLDivElement {
             tabStripModeRow,
             animCheckbox,
             shadowCheckbox,
-            createSettingCheckbox('Show icons only', 'showIconsOnly'),
+            createSettingCheckbox('僅顯示圖示', 'showIconsOnly'),
             moveBg1Checkbox,
-            createSettingCheckbox('Use Wallpaper for Browser Tint', 'enableBrowserBackgroundTint'),
+            createSettingCheckbox('使用背景圖作為瀏覽器色調', 'enableBrowserBackgroundTint'),
             bgColorContainer,
             overridesCheckboxForFieldset,
             avatarRowForFieldset,
@@ -378,25 +378,25 @@ export function createSettingsPanel(manager: LayoutManager): HTMLDivElement {
     const isMobile = settings.get('isMobile');
     const mobileToggleBtn = el('button', {
         class: 'menu_button menu_button_icon interactable ptmt-mobile-button ptmt-grid-span-1',
-        title: isMobile ? 'Switch to Desktop Layout (Reloads page)' : 'Switch to Mobile Layout (Reloads page)',
+        title: isMobile ? '切換為桌面版面（將重新整理頁面）' : '切換為行動版面（將重新整理頁面）',
         tabindex: '0',
         role: 'button',
-    }, isMobile ? 'Switch to Desktop Layout' : 'Switch to Mobile Layout');
+    }, isMobile ? '切換為桌面版面' : '切換為行動版面');
 
     mobileToggleBtn.addEventListener('click', () => appApi.toggleMobileMode());
 
     const resetBtn = el('button', {
         class: 'menu_button menu_button_icon interactable ptmt-reset-button ptmt-grid-span-1',
-        title: 'Reset all layout settings and reload the UI',
+        title: '重設所有版面設定並重新載入介面',
         tabindex: '0',
         role: 'button',
-    }, 'Reset Layout to Default');
+    }, '重設版面為預設值');
 
     resetBtn.addEventListener('click', () => appApi.resetLayout());
 
     const resetShortcutInfo = el('div', { className: 'ptmt-setting-notice ptmt-grid-span-1' },
         el('i', { className: 'fa-solid fa-keyboard ptmt-small-icon' }),
-        'Shortcut: Alt+Shift+R — Reset layout to default.',
+        '快捷鍵：Alt+Shift+R — 將版面重設為預設值。',
     );
 
     globalSettings.append(
@@ -413,19 +413,19 @@ export function createSettingsPanel(manager: LayoutManager): HTMLDivElement {
     const disclaimerContainer = el('div', { className: 'ptmt-disclaimer-container' },
         el('span', { className: 'ptmt-disclaimer-icon' }, '⚠️'),
         el('div', { className: 'ptmt-disclaimer-content' },
-            el('strong', {}, 'Please Note:'),
-            el('p', {}, 'To ensure compatibility, your custom layout may be automatically reset after major updates to the layout system.'),
-            el('p', {}, 'If you install a supported extension and its tab does not appear, you may need to reset the layout for it to be added.'),
-            el('p', {}, 'Pending Tabs lists extensions or panels available for columns that are not currently in active layout.'),
-            el('p', {}, 'For additional extension integration request as tabs, reach out to me on Discord.'),
+            el('strong', {}, '注意事項：'),
+            el('p', {}, '為確保相容性，版面系統進行重大更新後，您的自訂版面可能會自動重設。'),
+            el('p', {}, '若您安裝了支援的擴充功能卻未出現其分頁，可能需要重設版面才會加入。'),
+            el('p', {}, '「待載入分頁」列出可供欄位使用、但目前尚未在作用中版面出現的擴充功能或面板。'),
+            el('p', {}, '如需新增其他擴充功能的分頁整合，可至原作者的 Discord 提出建議。'),
         ),
     );
     panel.appendChild(disclaimerContainer);
 
-    const supportLinksContainer = el('div', { className: 'ptmt-support-footer' }, 'Feedback/support');
+    const supportLinksContainer = el('div', { className: 'ptmt-support-footer' }, '意見回饋與支援');
     const linksWrapper = el('div', { className: 'ptmt-support-links' });
-    const discordLink = el('a', { href: 'https://discord.gg/2tJcWeMjFQ', target: '_blank', rel: 'noopener noreferrer', className: 'ptmt-support-link' }, "Discord (IceFog's AI Brew Bar)");
-    const patreonLink = el('a', { href: 'https://www.paypal.com/ncp/payment/ABWFG6Y3SRGE6', target: '_blank', rel: 'noopener noreferrer', className: 'ptmt-support-link' }, el('i', { className: 'fa-solid fa-piggy-bank' }), ' Support my projects (PayPal)');
+    const discordLink = el('a', { href: 'https://discord.gg/2tJcWeMjFQ', target: '_blank', rel: 'noopener noreferrer', className: 'ptmt-support-link' }, "Discord（IceFog's AI Brew Bar）");
+    const patreonLink = el('a', { href: 'https://www.paypal.com/ncp/payment/ABWFG6Y3SRGE6', target: '_blank', rel: 'noopener noreferrer', className: 'ptmt-support-link' }, el('i', { className: 'fa-solid fa-piggy-bank' }), ' 贊助原作者（PayPal）');
 
     // GitHub Star Badge (Shields.io) - Reliable & no script needed
     const githubLink = el('a', {
@@ -532,24 +532,24 @@ export function createDialogueColorizerSettings(settings: SettingsManager): HTML
     };
 
     const bubbleModeOptions = [
-        { value: 'avatar_light', label: 'Avatar Light' },
-        { value: 'avatar_dark', label: 'Avatar Dark' },
-        { value: 'static_color', label: 'Static' },
-        { value: 'gradient', label: 'Gradient' },
+        { value: 'avatar_light', label: '頭像淺色' },
+        { value: 'avatar_dark', label: '頭像深色' },
+        { value: 'static_color', label: '固定色' },
+        { value: 'gradient', label: '漸層' },
     ];
 
     const targetOptions = [
-        { value: '1', label: 'Quoted Text Only' },
-        { value: '2', label: 'Chat Bubbles Only' },
-        { value: '3', label: 'Both' },
+        { value: '1', label: '僅引號對話文字' },
+        { value: '2', label: '僅對話氣泡' },
+        { value: '3', label: '兩者皆套用' },
     ];
 
     const sourceOptions = [
-        { value: 'avatar_vibrant', label: 'Avatar Vibrant' },
-        { value: 'static_color', label: 'Static Color' },
+        { value: 'avatar_vibrant', label: '頭像鮮豔色' },
+        { value: 'static_color', label: '固定顏色' },
     ];
 
-    const container = el('fieldset', { className: 'ptmt-settings-fieldset ptmt-colorizer-settings' }, el('legend', {}, 'Dialogue Colorizer'));
+    const container = el('fieldset', { className: 'ptmt-settings-fieldset ptmt-colorizer-settings' }, el('legend', {}, '對話上色器'));
     const grid = el('div', { className: 'ptmt-settings-grid' });
     container.appendChild(grid);
 
@@ -557,11 +557,11 @@ export function createDialogueColorizerSettings(settings: SettingsManager): HTML
     const wipeBtn = el('button', {
         className: 'menu_button ptmt-colorizer-reset',
         type: 'button',
-        title: 'Reset global and personal colorizer settings',
-        textContent: 'Reset colorizer',
+        title: '重設全域與個別角色／人設的上色器設定',
+        textContent: '重設上色器',
     });
     wipeBtn.addEventListener('click', async () => {
-        if (!confirm('This will reset ALL Dialogue Colorizer settings, including per-character and per-persona overrides. Continue?')) return;
+        if (!confirm('這將重設所有「對話上色器」設定，包含個別角色與個別人設的自訂覆蓋。確定要繼續嗎？')) return;
         const defaults = SettingsManager.defaultSettings;
         const resetSettings = Object.fromEntries(
             Object.entries(defaults).filter(([key]) =>
@@ -577,7 +577,7 @@ export function createDialogueColorizerSettings(settings: SettingsManager): HTML
     });
     grid.appendChild(row([
         enableInput,
-        lbl('Enable Dialogue Colorizer', 'ptmt-col-enable'),
+        lbl('啟用對話上色器', 'ptmt-col-enable'),
         wipeBtn,
     ], { className: 'ptmt-setting-row ptmt-grid-full ptmt-colorizer-enable-row' }));
 
@@ -631,7 +631,7 @@ export function createDialogueColorizerSettings(settings: SettingsManager): HTML
         const angleId = `ptmt-col-${prefix}-gradient-angle`;
         const sliderEl = gradientRow.querySelector('.ptmt-ge-angle-slider');
         if (sliderEl) sliderEl.id = angleId;
-        gradientRow.querySelector('.ptmt-ge-controls')?.prepend(lbl('Gradient angle', angleId));
+        gradientRow.querySelector('.ptmt-ge-controls')?.prepend(lbl('漸層角度', angleId));
 
         const sync = (): void => {
             gradientRow.style.display = modeSelect.value === 'gradient' ? 'flex' : 'none';
@@ -643,10 +643,10 @@ export function createDialogueColorizerSettings(settings: SettingsManager): HTML
         return gradientRow;
     };
 
-    const charSection = el('fieldset', { className: 'ptmt-colorizer-subsection' }, el('legend', {}, 'Characters'));
+    const charSection = el('fieldset', { className: 'ptmt-colorizer-subsection' }, el('legend', {}, '角色'));
     const charTarget = dropdown('ptmt-col-char-target', 'dialogueColorizerColorizeTarget', targetOptions, { numeric: true });
-    const charDialogSrc = row([lbl('Dialogue Color Source', 'ptmt-col-charsrc'), dropdown('ptmt-col-charsrc', 'dialogueColorizerSource', sourceOptions)]);
-    const charDialogStatic = row([colorPicker('ptmt-col-charstaticcolor', 'dialogueColorizerStaticColor'), lbl('Dialogue Static Color', 'ptmt-col-charstaticcolor')]);
+    const charDialogSrc = row([lbl('對話顏色來源', 'ptmt-col-charsrc'), dropdown('ptmt-col-charsrc', 'dialogueColorizerSource', sourceOptions)]);
+    const charDialogStatic = row([colorPicker('ptmt-col-charstaticcolor', 'dialogueColorizerStaticColor'), lbl('對話固定顏色', 'ptmt-col-charstaticcolor')]);
     const charBubbleMode = dropdown('ptmt-col-charbubblemode', 'dialogueColorizerBubbleMode', bubbleModeOptions);
     const charGradient = gradientControl({
         prefix: 'characters',
@@ -659,7 +659,7 @@ export function createDialogueColorizerSettings(settings: SettingsManager): HTML
             colorPicker('ptmt-col-charbubblestatic1', 'dialogueColorizerBubbleStaticColor1'),
             colorPicker('ptmt-col-charbubblestatic2', 'dialogueColorizerBubbleStaticColor2'),
         ),
-        lbl('Bubble Static Colors', 'ptmt-col-charbubblestatic'),
+        lbl('氣泡固定顏色', 'ptmt-col-charbubblestatic'),
     ]);
 
     const charDialogSelect = charDialogSrc.querySelector<HTMLSelectElement>('select')!;
@@ -670,22 +670,22 @@ export function createDialogueColorizerSettings(settings: SettingsManager): HTML
     charDialogSelect.addEventListener('change', syncCharVis);
     charBubbleMode.addEventListener('change', syncCharVis);
     syncCharVis();
-    const charOpacity = opacityControl('ptmt-bubble-opacity-bot', 'dialogueColorizerBubbleOpacityBot', 'Bubble Opacity');
+    const charOpacity = opacityControl('ptmt-bubble-opacity-bot', 'dialogueColorizerBubbleOpacityBot', '氣泡不透明度');
     charSection.append(
-        row([lbl('Colorize Target', 'ptmt-col-char-target'), charTarget]),
+        row([lbl('上色目標', 'ptmt-col-char-target'), charTarget]),
         charDialogSrc,
         charDialogStatic,
-        row([lbl('Bubble Color Mode', 'ptmt-col-charbubblemode'), charBubbleMode]),
+        row([lbl('氣泡顏色模式', 'ptmt-col-charbubblemode'), charBubbleMode]),
         charGradient,
         charBubbleStatic,
         charOpacity,
     );
     grid.appendChild(charSection);
 
-    const personaSection = el('fieldset', { className: 'ptmt-colorizer-subsection' }, el('legend', {}, 'Personas (User)'));
+    const personaSection = el('fieldset', { className: 'ptmt-colorizer-subsection' }, el('legend', {}, '人設（使用者）'));
     const personaTarget = dropdown('ptmt-col-persona-target', 'dialogueColorizerPersonaColorizeTarget', targetOptions, { numeric: true });
-    const personaDialogSrc = row([lbl('Dialogue Color Source', 'ptmt-col-personasrc'), dropdown('ptmt-col-personasrc', 'dialogueColorizerPersonaSource', sourceOptions)]);
-    const personaDialogStatic = row([colorPicker('ptmt-col-personastaticcolor', 'dialogueColorizerPersonaStaticColor'), lbl('Dialogue Static Color', 'ptmt-col-personastaticcolor')]);
+    const personaDialogSrc = row([lbl('對話顏色來源', 'ptmt-col-personasrc'), dropdown('ptmt-col-personasrc', 'dialogueColorizerPersonaSource', sourceOptions)]);
+    const personaDialogStatic = row([colorPicker('ptmt-col-personastaticcolor', 'dialogueColorizerPersonaStaticColor'), lbl('對話固定顏色', 'ptmt-col-personastaticcolor')]);
     const personaBubbleMode = dropdown('ptmt-col-personabubblemode', 'dialogueColorizerPersonaBubbleMode', bubbleModeOptions);
     const personaGradient = gradientControl({
         prefix: 'personas',
@@ -698,7 +698,7 @@ export function createDialogueColorizerSettings(settings: SettingsManager): HTML
             colorPicker('ptmt-col-personabubblestatic1', 'dialogueColorizerPersonaBubbleStaticColor1'),
             colorPicker('ptmt-col-personabubblestatic2', 'dialogueColorizerPersonaBubbleStaticColor2'),
         ),
-        lbl('Bubble Static Colors', 'ptmt-col-personabubblestatic'),
+        lbl('氣泡固定顏色', 'ptmt-col-personabubblestatic'),
     ]);
 
     const personaDialogSelect = personaDialogSrc.querySelector<HTMLSelectElement>('select')!;
@@ -709,12 +709,12 @@ export function createDialogueColorizerSettings(settings: SettingsManager): HTML
     personaDialogSelect.addEventListener('change', syncPersonaVis);
     personaBubbleMode.addEventListener('change', syncPersonaVis);
     syncPersonaVis();
-    const personaOpacity = opacityControl('ptmt-bubble-opacity-user', 'dialogueColorizerBubbleOpacityUser', 'Bubble Opacity');
+    const personaOpacity = opacityControl('ptmt-bubble-opacity-user', 'dialogueColorizerBubbleOpacityUser', '氣泡不透明度');
     personaSection.append(
-        row([lbl('Colorize Target', 'ptmt-col-persona-target'), personaTarget]),
+        row([lbl('上色目標', 'ptmt-col-persona-target'), personaTarget]),
         personaDialogSrc,
         personaDialogStatic,
-        row([lbl('Bubble Color Mode', 'ptmt-col-personabubblemode'), personaBubbleMode]),
+        row([lbl('氣泡顏色模式', 'ptmt-col-personabubblemode'), personaBubbleMode]),
         personaGradient,
         personaBubbleStatic,
         personaOpacity,

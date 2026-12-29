@@ -117,10 +117,10 @@ export function applySplitOrientation(split) {
 export function createPane(initialSettings = {}, options = {}) {
     const pane = el('div', { className: SELECTORS.PANE.substring(1), style: { position: 'relative', display: 'flex', flexDirection: 'column', flex: '1 1 0', minHeight: '0', minWidth: '0', overflow: 'hidden' } });
     const tabStrip = el('div', { className: SELECTORS.TAB_STRIP.substring(1) });
-    const scrollBtnLeft = el('button', { className: 'ptmt-scrollbutton-left', title: 'Scroll Left' });
-    const scrollBtnRight = el('button', { className: 'ptmt-scrollbutton-right', title: 'Scroll Right' });
-    const scrollBtnUp = el('button', { className: 'ptmt-scrollbutton-up', title: 'Scroll Up' });
-    const scrollBtnDown = el('button', { className: 'ptmt-scrollbutton-down', title: 'Scroll Down' });
+    const scrollBtnLeft = el('button', { className: 'ptmt-scrollbutton-left', title: '向左捲動' });
+    const scrollBtnRight = el('button', { className: 'ptmt-scrollbutton-right', title: '向右捲動' });
+    const scrollBtnUp = el('button', { className: 'ptmt-scrollbutton-up', title: '向上捲動' });
+    const scrollBtnDown = el('button', { className: 'ptmt-scrollbutton-down', title: '向下捲動' });
     tabStrip.append(scrollBtnUp, scrollBtnLeft, scrollBtnRight, scrollBtnDown);
     const panelContainer = el('div', { className: SELECTORS.PANEL_CONTAINER.substring(1) });
     const grid = el('div', { className: 'ptmt-pane-grid', style: { width: '100%', height: '100%' } });
@@ -152,7 +152,7 @@ export function createPane(initialSettings = {}, options = {}) {
         const globalIconsOnly = !!settings.get('showIconsOnly');
         const globalMode = settings.get('tabStripMode') || 'normal';
         const MODE_CYCLE = ['normal', 'auto-hide', 'shy'];
-        const MODE_LABELS = { normal: 'Normal', 'auto-hide': 'Auto-Hide', shy: 'Shy' };
+        const MODE_LABELS = { normal: '標準', 'auto-hide': '自動隱藏', shy: '精簡隱藏' };
         const MODE_ICONS = { normal: 'fa-solid fa-eye', 'auto-hide': 'fa-solid fa-eye-low-vision', shy: 'fa-solid fa-eye-slash' };
         const currentMode = vs.tabStripMode || 'normal';
         const nextMode = MODE_CYCLE[(MODE_CYCLE.indexOf(currentMode) + 1) % MODE_CYCLE.length];
@@ -160,40 +160,40 @@ export function createPane(initialSettings = {}, options = {}) {
         const isMaximized = dockCtrl?.maximizedPaneElement === pane;
         showContextMenu(e, [
             {
-                label: 'Edit Pane',
+                label: '編輯窗格',
                 icon: 'fa-solid fa-gear',
                 onClick: () => openViewSettingsDialog(pane),
             },
             {
-                label: isMaximized ? 'Restore Maximized Pane' : 'Maximize Pane',
+                label: isMaximized ? '還原最大化窗格' : '最大化窗格',
                 icon: isMaximized ? 'fa-solid fa-compress' : 'fa-solid fa-expand',
                 disabled: !dockCtrl,
                 onClick: () => dockCtrl?.maximizePane(pane),
             },
             {
-                label: 'Float Entire Pane',
+                label: '將整個窗格浮動化',
                 icon: 'fa-regular fa-window-restore',
                 disabled: !dockCtrl,
                 onClick: () => dockCtrl?.floatPane(pane),
             },
             {
-                label: vs.tabAlignEnd ? 'Tab Direction: End → Start' : 'Tab Direction: Start → End',
+                label: vs.tabAlignEnd ? '分頁方向：尾端 → 開頭' : '分頁方向：開頭 → 尾端',
                 icon: 'fa-solid fa-arrows-left-right',
                 disabled: !dockCtrl,
                 onClick: () => dockCtrl?.togglePaneTabAlign(pane),
             },
             {
-                label: vs.iconOnly ? 'Show Labels' : 'Icons Only',
+                label: vs.iconOnly ? '顯示文字標籤' : '僅顯示圖示',
                 icon: vs.iconOnly ? 'fa-solid fa-tag' : 'fa-solid fa-icons',
                 disabled: globalIconsOnly,
-                disabledTitle: 'Overridden by "Show Icons Only (Global)" setting',
+                disabledTitle: '已被全域設定「僅顯示圖示」覆蓋',
                 onClick: () => toggleIconsOnly(pane),
             },
             {
-                label: `Tab Strip: ${MODE_LABELS[currentMode]} → ${MODE_LABELS[nextMode]}`,
+                label: `分頁列模式：${MODE_LABELS[currentMode]} → ${MODE_LABELS[nextMode]}`,
                 icon: MODE_ICONS[currentMode],
                 disabled: globalMode !== 'normal',
-                disabledTitle: `Overridden by global "${MODE_LABELS[globalMode]}" setting`,
+                disabledTitle: `已被全域設定「${MODE_LABELS[globalMode]}」覆蓋`,
                 onClick: () => {
                     writePaneViewSettings(pane, { tabStripMode: nextMode });
                     window.dispatchEvent(new CustomEvent(EVENTS.LAYOUT_CHANGED));
@@ -714,7 +714,7 @@ export function openViewSettingsDialog(pane) {
     const idSpan = el('span', { className: 'ptmt-vs-id-value' }, paneId);
     const copyIdBtn = el('button', {
         className: 'ptmt-vs-copy-btn',
-        title: 'Copy ID to clipboard',
+        title: '複製 ID 到剪貼簿',
         type: 'button',
     }, el('i', { className: 'fa-solid fa-copy' }));
     copyIdBtn.addEventListener('click', (e) => {
@@ -725,9 +725,9 @@ export function openViewSettingsDialog(pane) {
             setTimeout(() => { copyIdBtn.innerHTML = originalHTML; }, 1500);
         }).catch(err => console.warn('[PTMT] Failed to copy:', err));
     });
-    const idSection = el('div', { className: 'ptmt-vs-id-section' }, el('div', { className: 'ptmt-vs-label' }, 'Internal ID'), el('div', { className: 'ptmt-vs-id-display' }, idSpan, copyIdBtn));
+    const idSection = el('div', { className: 'ptmt-vs-id-section' }, el('div', { className: 'ptmt-vs-label' }, '內部 ID'), el('div', { className: 'ptmt-vs-id-display' }, idSpan, copyIdBtn));
     // Settings sections
-    const sizeSection = el('div', { className: 'ptmt-vs-section' }, el('h4', { className: 'ptmt-vs-section-title' }, el('i', { className: 'fa-solid fa-ruler', style: { marginRight: '6px' } }), 'Size'), createField('Minimum Panel Width (px)', 'Smallest width this pane can shrink to when resizing', el('input', {
+    const sizeSection = el('div', { className: 'ptmt-vs-section' }, el('h4', { className: 'ptmt-vs-section-title' }, el('i', { className: 'fa-solid fa-ruler', style: { marginRight: '6px' } }), '尺寸'), createField('面板最小寬度（px）', '調整大小時此窗格允許縮小的最小寬度', el('input', {
         type: 'number',
         value: vs.minimalPanelSize || defaultViewSettings.minimalPanelSize,
         id: 'ptmt-vs-minimal-panel',
@@ -735,21 +735,21 @@ export function openViewSettingsDialog(pane) {
         min: '20',
         max: '1000',
     })));
-    const orientationSection = el('div', { className: 'ptmt-vs-section' }, el('h4', { className: 'ptmt-vs-section-title' }, el('i', { className: 'fa-solid fa-arrows-alt-h', style: { marginRight: '6px' } }), 'Orientation'), createField('When Expanded', 'How tabs and content are arranged when pane is open', createSelect('ptmt-vs-default', [
-        { value: 'auto', label: 'Auto (based on space)' },
-        { value: 'horizontal', label: 'Horizontal (side-by-side)' },
-        { value: 'vertical', label: 'Vertical (stacked)' },
-    ], vs.defaultOrientation || 'auto')), createField('When Collapsed', 'How tabs are arranged when pane is minimized', createSelect('ptmt-vs-collapsed', [
-        { value: 'auto', label: 'Auto (based on column)' },
-        { value: 'horizontal', label: 'Horizontal (side-by-side)' },
-        { value: 'vertical', label: 'Vertical (stacked)' },
+    const orientationSection = el('div', { className: 'ptmt-vs-section' }, el('h4', { className: 'ptmt-vs-section-title' }, el('i', { className: 'fa-solid fa-arrows-alt-h', style: { marginRight: '6px' } }), '排列方向'), createField('展開時', '窗格開啟時分頁列與內容區的排列方式', createSelect('ptmt-vs-default', [
+        { value: 'auto', label: '自動（依空間決定）' },
+        { value: 'horizontal', label: '水平（並排）' },
+        { value: 'vertical', label: '垂直（堆疊）' },
+    ], vs.defaultOrientation || 'auto')), createField('摺疊時', '窗格最小化時分頁列的排列方式', createSelect('ptmt-vs-collapsed', [
+        { value: 'auto', label: '自動（依欄位決定）' },
+        { value: 'horizontal', label: '水平（並排）' },
+        { value: 'vertical', label: '垂直（堆疊）' },
     ], vs.collapsedOrientation || 'auto')));
-    const flowSection = el('div', { className: 'ptmt-vs-section' }, el('h4', { className: 'ptmt-vs-section-title' }, el('i', { className: 'fa-solid fa-shuffle', style: { marginRight: '6px' } }), 'Layout Flow'), createField('Content Order', 'Position of tabs relative to the content area', createSelect('ptmt-vs-flow', [
-        { value: 'default', label: 'Tabs First (above/left)' },
-        { value: 'reversed', label: 'Content First (below/right)' },
-    ], vs.contentFlow || 'default')), createField('Tab Direction', 'Order tabs from left/top (Start) or right/bottom (End)', createSelect('ptmt-vs-tab-align', [
-        { value: 'start', label: 'Start (Left / Top)' },
-        { value: 'end', label: 'End (Right / Bottom)' },
+    const flowSection = el('div', { className: 'ptmt-vs-section' }, el('h4', { className: 'ptmt-vs-section-title' }, el('i', { className: 'fa-solid fa-shuffle', style: { marginRight: '6px' } }), '版面順序'), createField('內容順序', '分頁列相對於內容區的位置', createSelect('ptmt-vs-flow', [
+        { value: 'default', label: '分頁優先（上方／左側）' },
+        { value: 'reversed', label: '內容優先（下方／右側）' },
+    ], vs.contentFlow || 'default')), createField('分頁方向', '分頁從左／上（開頭）或右／下（尾端）排列', createSelect('ptmt-vs-tab-align', [
+        { value: 'start', label: '開頭（左／上）' },
+        { value: 'end', label: '尾端（右／下）' },
     ], vs.tabAlignEnd ? 'end' : 'start')));
     // Display section with icons-only, tab strip mode, and header button toggles
     const globalIconsOnly = !!settings.get('showIconsOnly');
@@ -757,7 +757,7 @@ export function openViewSettingsDialog(pane) {
     const globalShowTabList = settings.get('showTabListButton') !== false;
     const globalShowMaximize = settings.get('showMaximizeButton') !== false;
     const globalShowUndock = settings.get('showUndockHandle') !== false;
-    const MODE_LABELS = { normal: 'Normal', 'auto-hide': 'Auto-Hide', shy: 'Shy' };
+    const MODE_LABELS = { normal: '標準', 'auto-hide': '自動隱藏', shy: '精簡隱藏' };
     const iconOnlyCheckbox = el('input', {
         type: 'checkbox',
         id: 'ptmt-vs-icon-only',
@@ -767,7 +767,7 @@ export function openViewSettingsDialog(pane) {
     }
     if (globalIconsOnly) {
         iconOnlyCheckbox.disabled = true;
-        iconOnlyCheckbox.title = 'Controlled by "Show Icons Only (Global)" setting';
+        iconOnlyCheckbox.title = '由全域設定「僅顯示圖示」控制';
     }
     const showTabListCheckbox = el('input', {
         type: 'checkbox',
@@ -776,7 +776,7 @@ export function openViewSettingsDialog(pane) {
     showTabListCheckbox.checked = globalShowTabList && vs.showTabListButton !== false;
     if (!globalShowTabList) {
         showTabListCheckbox.disabled = true;
-        showTabListCheckbox.title = 'Disabled by global "Show All Tabs Button" setting';
+        showTabListCheckbox.title = '已被全域設定「顯示『所有分頁』按鈕」停用';
     }
     const showMaximizeCheckbox = el('input', {
         type: 'checkbox',
@@ -785,7 +785,7 @@ export function openViewSettingsDialog(pane) {
     showMaximizeCheckbox.checked = globalShowMaximize && vs.showMaximizeButton !== false;
     if (!globalShowMaximize) {
         showMaximizeCheckbox.disabled = true;
-        showMaximizeCheckbox.title = 'Disabled by global "Show Maximize Button" setting';
+        showMaximizeCheckbox.title = '已被全域設定「顯示『最大化』按鈕」停用';
     }
     const showUndockCheckbox = el('input', {
         type: 'checkbox',
@@ -794,7 +794,7 @@ export function openViewSettingsDialog(pane) {
     showUndockCheckbox.checked = globalShowUndock && vs.showUndockHandle !== false;
     if (!globalShowUndock) {
         showUndockCheckbox.disabled = true;
-        showUndockCheckbox.title = 'Disabled by global "Show Undock Handle" setting';
+        showUndockCheckbox.title = '已被全域設定「顯示『分離拖曳點』」停用';
     }
     const tabStripModeSelect = el('select', {
         id: 'ptmt-vs-tabstrip-mode',
@@ -809,22 +809,22 @@ export function openViewSettingsDialog(pane) {
     });
     if (globalMode !== 'normal') {
         tabStripModeSelect.disabled = true;
-        tabStripModeSelect.title = `Controlled by global "${MODE_LABELS[globalMode]}" setting`;
+        tabStripModeSelect.title = `由全域設定「${MODE_LABELS[globalMode]}」控制`;
     }
-    const displaySection = el('div', { className: 'ptmt-vs-section' }, el('h4', { className: 'ptmt-vs-section-title' }, el('i', { className: 'fa-solid fa-eye', style: { marginRight: '6px' } }), 'Display'), createField(globalIconsOnly ? 'Icons Only (Global)' : 'Icons Only', globalIconsOnly ? 'Controlled by the global "Show Icons Only" setting' : 'Show only tab icons, hide text labels to save space', iconOnlyCheckbox), createField('Tab Strip Mode', 'Normal = always visible, Auto-Hide = hide on open panes, Shy = hidden behind indicator bar', tabStripModeSelect), createField('Show All Tabs Button', 'Show the dropdown list button for all tabs in this pane', showTabListCheckbox), createField('Show Maximize Button', 'Show the maximize/restore button on this pane', showMaximizeCheckbox), createField('Show Undock Handle', 'Show the 3-dot drag handle to pull this pane out into a floating window', showUndockCheckbox));
+    const displaySection = el('div', { className: 'ptmt-vs-section' }, el('h4', { className: 'ptmt-vs-section-title' }, el('i', { className: 'fa-solid fa-eye', style: { marginRight: '6px' } }), '顯示'), createField(globalIconsOnly ? '僅顯示圖示（全域）' : '僅顯示圖示', globalIconsOnly ? '由全域設定「僅顯示圖示」控制' : '只顯示分頁圖示並隱藏文字標籤以節省空間', iconOnlyCheckbox), createField('分頁列模式', '標準 = 永遠顯示；自動隱藏 = 展開窗格時隱藏；精簡隱藏 = 隱藏為細長指示條', tabStripModeSelect), createField('顯示「所有分頁」按鈕', '顯示列出此窗格中所有分頁的下拉按鈕', showTabListCheckbox), createField('顯示「最大化」按鈕', '在此窗格上顯示最大化／還原按鈕', showMaximizeCheckbox), createField('顯示「分離拖曳點」', '顯示三點拖曳點，可將此窗格拉出為浮動視窗', showUndockCheckbox));
     // Footer buttons
     const saveBtn = el('button', {
         id: 'ptmt-vs-save',
         className: 'ptmt-vs-button primary',
         type: 'button',
-    }, el('i', { className: 'fa-solid fa-floppy-disk', style: { marginRight: '6px' } }), 'Save');
+    }, el('i', { className: 'fa-solid fa-floppy-disk', style: { marginRight: '6px' } }), '儲存');
     const cancelBtn = el('button', {
         id: 'ptmt-vs-cancel',
         className: 'ptmt-vs-button secondary',
         type: 'button',
-    }, 'Cancel');
+    }, '取消');
     const footer = el('div', { className: 'ptmt-vs-footer' }, saveBtn, cancelBtn);
-    const dialog = el('div', { id: 'ptmt-view-settings-dialog', className: 'ptmt-view-settings-dialog' }, el('div', { className: 'ptmt-vs-content' }, el('h3', { className: 'ptmt-vs-title' }, el('i', { className: 'fa-solid fa-gear', style: { marginRight: '8px' } }), 'Pane Settings'), idSection, sizeSection, orientationSection, flowSection, displaySection, footer));
+    const dialog = el('div', { id: 'ptmt-view-settings-dialog', className: 'ptmt-view-settings-dialog' }, el('div', { className: 'ptmt-vs-content' }, el('h3', { className: 'ptmt-vs-title' }, el('i', { className: 'fa-solid fa-gear', style: { marginRight: '8px' } }), '窗格設定'), idSection, sizeSection, orientationSection, flowSection, displaySection, footer));
     document.body.appendChild(dialog);
     cancelBtn.addEventListener('click', () => dialog.remove());
     saveBtn.addEventListener('click', () => {

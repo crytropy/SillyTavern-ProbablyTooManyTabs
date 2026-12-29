@@ -110,7 +110,7 @@ const tabActions: Record<string, TabActionSet> = {
             document.addEventListener('click', (e) => {
                 if (!(e.target as Element | null)?.closest('#advanced_div')) return;
                 if (window.ptmtTabs?.isTabHidden?.('character_popup')) {
-                    alert('Adv. Definitions tab is hidden.');
+                    alert('「進階定義」分頁目前已隱藏。');
                     return;
                 }
                 window.ptmtTabs?.openTab(panel.dataset.panelId);
@@ -146,7 +146,7 @@ const tabActions: Record<string, TabActionSet> = {
                 const target = e.target as Element | null;
                 if (!target?.closest('.chat-action-btn') && !target?.closest('#editTagsBtn')) return;
                 if (window.ptmtTabs?.isTabHidden?.('sheld')) {
-                    alert('Main tab is hidden.');
+                    alert('「主聊天室」分頁目前已隱藏。');
                     return;
                 }
                 window.ptmtTabs?.openTab(panel.dataset.panelId);

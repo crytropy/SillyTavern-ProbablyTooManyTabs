@@ -1138,7 +1138,7 @@ export function applyLayoutSnapshot(snapshot, api, settingsInstance) {
         if (!settingsTab && centerPane) {
             const settingsMapping = settingsInstance.getMapping(settingsWrapperId);
             const settingsPanel = createTabFromContent(settingsWrapperId, {
-                title: settingsMapping.title || 'Layout Settings',
+                title: settingsMapping.title || '版面設定',
                 icon: settingsMapping.icon || 'fa-screwdriver-wrench',
                 makeActive: false,
             }, centerPane);
@@ -1178,7 +1178,7 @@ export function applyLayoutSnapshot(snapshot, api, settingsInstance) {
         if (!existingInfoTab && centerPane) {
             const infoMapping = settingsInstance.getMapping(infoWrapperId);
             infoTabPanel = createTabFromContent(infoWrapperId, {
-                title: infoMapping.title || 'Info & Guide',
+                title: infoMapping.title || '說明與指南',
                 icon: infoMapping.icon || 'fa-circle-info',
                 makeActive: false,
             }, centerPane);
@@ -1267,7 +1267,7 @@ function validateSnapshot(snapshot) {
     if (!snapshot.version || snapshot.version < SNAPSHOT_VERSION) {
         console.warn(`[PTMT] Snapshot version ${snapshot.version} is below minimum supported version ${SNAPSHOT_VERSION}. Cannot migrate.`);
         if (typeof window.toastr !== 'undefined') {
-            window.toastr.info('PTMT Layout has been updated and reset to defaults to ensure compatibility.', 'Layout Updated');
+            window.toastr.info('PTMT 版面已更新並重設為預設值以確保相容性。', '版面已更新');
         }
         return null;
     }
@@ -1276,7 +1276,7 @@ function validateSnapshot(snapshot) {
         if (!migrated) {
             console.warn(`[PTMT] Migration from v${snapshot.version} failed. Resetting to default.`);
             if (typeof window.toastr !== 'undefined') {
-                window.toastr.info('PTMT Layout has been updated and reset to defaults to ensure compatibility.', 'Layout Updated');
+                window.toastr.info('PTMT 版面已更新並重設為預設值以確保相容性。', '版面已更新');
             }
             return null;
         }

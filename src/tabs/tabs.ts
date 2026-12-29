@@ -124,7 +124,7 @@ export function createTabElement(
 
     if (options.color) bg.style.backgroundColor = hexToRgba(options.color);
     if (options.collapsed) t.classList.add('collapsed');
-    const labelEl = el('span', { className: 'ptmt-tab-label' }, title || 'Tab');
+    const labelEl = el('span', { className: 'ptmt-tab-label' }, title || '分頁');
     t.dataset.for = pid;
     if (icon) {
         const iconEl = createIconElement(icon);
@@ -217,14 +217,14 @@ export function createTabElement(
 
         showContextMenu(e, [
             {
-                label: 'Edit Tab',
+                label: '編輯分頁',
                 icon: 'fa-solid fa-gear',
                 onClick: () => window.dispatchEvent(new CustomEvent('ptmt:openTabSettings', {
                     detail: { sourceId, tabElement: t, tabRow: null },
                 })),
             },
             {
-                label: isGroup ? `Float Selected Tab Group (${groupIds.length})` : 'Float Tab in Window',
+                label: isGroup ? `將選取的分頁群組浮動化（${groupIds.length}）` : '將分頁浮動化為視窗',
                 icon: 'fa-regular fa-window-restore',
                 disabled: !dockCtrl,
                 onClick: () => {
@@ -233,7 +233,7 @@ export function createTabElement(
                 },
             },
             {
-                label: isMaximized ? 'Restore Maximized Pane' : 'Maximize Pane',
+                label: isMaximized ? '還原最大化窗格' : '最大化窗格',
                 icon: isMaximized ? 'fa-solid fa-compress' : 'fa-solid fa-expand',
                 disabled: !dockCtrl || !pane,
                 onClick: () => {
@@ -241,7 +241,7 @@ export function createTabElement(
                 },
             },
             {
-                label: 'Hide Tab',
+                label: '隱藏分頁',
                 icon: 'fa-solid fa-eye-slash',
                 onClick: () => window.ptmtTabs?.hideTabById?.(pid),
             },
@@ -415,7 +415,7 @@ export function createTabFromContent(
     if (!targetPane || !targetPane._panelContainer || !targetPane._tabStrip) return null;
 
     const mapping = settings.getMapping(effectiveSourceId);
-    const panelTitle = title || mapping.title || node?.getAttribute('data-panel-title') || node?.id || 'Panel';
+    const panelTitle = title || mapping.title || node?.getAttribute('data-panel-title') || node?.id || '面板';
     let panel = effectiveSourceId ? getPanelBySourceId(effectiveSourceId) : null;
     if (!node && !panel && !sourceId) return null;
     let pid: string;

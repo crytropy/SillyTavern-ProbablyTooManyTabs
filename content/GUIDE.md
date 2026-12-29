@@ -1,273 +1,239 @@
-# Welcome to ProbablyTooManyTabs!
+# 歡迎使用 ProbablyTooManyTabs！
 
-PTMT transforms the SillyTavern interface into a **flexible, fully customisable tabbed workspace**. Every panel, sidebar, and tool can be placed exactly where you need it.
-
----
-
-## The Layout: Columns, Panes, and Tabs
-
-Your workspace has three **columns**: Left, Center, and Right.
-
-Each column can contain one or more **panes** — stacked or split-view containers. Each pane holds **tabs** — the individual panels like Chat, API settings, Characters, etc.
-
-- **Resize columns** — drag the thin vertical divider between columns.
-- **Collapse a column** — happens automatically when all panes inside it are collapsed. To re-expand, click any tab inside the column's narrow strip.
-- **Resize panes** — drag the horizontal divider between panes inside a column.
+PTMT 將 SillyTavern 介面改造成**彈性且可完全自訂的分頁工作區**。每個面板、側邊欄與工具都能隨心所欲地擺放在最順手的位置。
 
 ---
 
-## Moving Tabs, Panes & Floating Windows
+## 版面結構：欄位、窗格與分頁
 
-Every tab bar is interactive:
+工作區分為三個**欄位**：左欄、中欄與右欄。
 
-- **Click a tab** to switch to it.
-- **Click the active tab** to collapse/expand the pane. When all panes in a column are collapsed, the column auto-shrinks to a narrow strip. Pulling an open pane out of a split automatically opens a surviving collapsed sibling pane.
-- **Ctrl/Cmd + Click tabs** to multi-select a group of tabs and drag or float them together.
-- **Right-click a tab** (or **long-press** on touch screens) to open the tab context menu.
-- **Drag a tab** to reorder it within the same pane, or move it to a different pane or column.
-- **Pane Action Buttons** (at the end of each tab bar):
-  - **▾ All Tabs** — quick dropdown listing every tab in the pane with its icon.
-  - **⛶ Maximize / Restore** — expands the pane over the workspace (above splitters); press `Esc` or click again to restore.
-  - **⋮ Undock Handle** — grab and drag to pull the entire pane out into a **Floating Window**.
-- **Drag Reveal** — starting any tab or floating window drag temporarily reveals hidden/empty Left and Right columns and expands Auto-Hide/Shy tab strips so you can drop into them easily.
+每個欄位中可以包含一個或多個**窗格**（堆疊或分割檢視容器），每個窗格內則可容納多個**分頁**（例如主聊天室、API 連線、角色列表等獨立面板）。
 
-### Floating Windows
-
-- **Create** — drag a pane's `⋮` undock handle, or right-click its tab bar and choose **Float Entire Pane**.
-- **Move & Resize** — drag the floating window's tab bar to move it, drag any edge or corner to resize it, or double-click empty space on its tab bar to maximize/restore.
-- **Dock & Split** — drag a floating window onto any docked pane's tab bar to split that pane, onto another floating window to merge them, or onto a **Split Compass** zone to dock back. Docking restores the pane's original view settings from before it was floated.
-- **Auto-Cleanup** — floating windows close automatically when their last tab is removed, and stay clamped inside the viewport if you resize the browser window.
+- **調整欄位寬度** — 拖曳欄位之間的細長垂直分隔線。
+- **摺疊欄位** — 當欄位內所有窗格皆已摺疊時會自動收合；點擊窄條內的任一分頁即可重新展開。
+- **調整窗格大小** — 拖曳欄位內窗格之間的水平或垂直分隔線。
 
 ---
 
-## Split Compass
+## 移動分頁、窗格與浮動視窗
 
-When you drag a tab or floating window over the content area of a pane (below the tab strip), a **Split Compass** appears centred on that pane:
+所有分頁列皆支援互動操作：
 
-- **Center** — drop into the same pane as additional tab(s).
-- **▲ Top / ▼ Bottom** — split the pane horizontally; new pane appears above or below.
-- **◄ Left / ► Right** — split the pane vertically; new pane appears to the left or right.
-- **Outer Edge Arrows** — dock at the top, bottom, left, or right outer edge of the entire column.
-- **Neighbor Targets** — when adjacent split panes exist, extra target buttons let you drop directly into a neighbouring pane.
+- **點擊分頁**可切換至該分頁。
+- **點擊目前作用中的分頁**可摺疊／展開窗格。當欄位內所有窗格都摺疊時，該欄位會自動縮成細條。從分割容器中移出一個展開中的窗格時，若相鄰窗格原本已摺疊，系統會自動將其展開。
+- **Ctrl/Cmd + 點擊分頁**可複選多個分頁，一次拖曳或浮動化整個群組。
+- **右鍵點擊分頁**（觸控裝置為**長按**）可開啟分頁右鍵選單。
+- **拖曳分頁**可在同一窗格內重新排序，或移動至其他窗格與欄位。
+- **窗格操作按鈕**（位於每個分頁列尾端）：
+  - **▾ 所有分頁** — 快速下拉選單，附帶圖示列出此窗格中的所有分頁。
+  - **⛶ 最大化／還原** — 將窗格放大覆蓋整個工作區（顯示於分隔線上方）；按 `Esc` 或再次點擊即可還原。
+  - **⋮ 分離拖曳點** — 按住拖曳即可將整個窗格拉出成為**浮動視窗**。
+- **拖曳展開** — 開始拖曳任何分頁或浮動視窗時，系統會暫時顯示已隱藏或空的左／右欄，並展開「自動隱藏／精簡隱藏」分頁列，方便直接放開停靠。
 
-A blue preview overlay shows exactly where the dropped tab or floating window will land. Hover over a zone to see the preview, then release to confirm.
+### 浮動視窗
 
----
-
-## Layout Settings — Global Controls
-
-Open the **Layout Settings** tab (🔧 wrench icon) to access all global controls.
-
-### 1. Global Layout
-
-- **Enable Message Rail** — shows a clickable navigation dot rail along the chat edge.
-- **Auto-Open First Center Tab** — when all center-column tabs are collapsed, PTMT automatically opens the first one rather than leaving the center empty.
-- **Show Context Size Status Bar** — shows a coloured progress bar at the top of the center column indicating how many tokens are used (system, prompt, world info, chat, anchors, remaining).
-- **Show World Info Status Bar** — displays active World Info entries in a compact status bar.
-- **Sync Avatar with Expression** — mirrors expression image updates to the character's tab icon.
-- **Hide on Resize (Chrome)** — hides heavy content during column/pane resize to prevent browser rendering lag.
-- **Flip Tab Direction (Right/Bottom)** — reverses tab order and places the action bar on the opposite end of tab strips globally.
-- **Show All Tabs Button / Show Maximize Button / Show Undock Handle** — globally show or hide each of the 3 pane action buttons (can also be overridden per pane).
-
-> **Show Left Column** and **Show Right Column** toggles live directly in the `LEFT COLUMN` and `RIGHT COLUMN` headers of the Layout Editor below. You cannot hide a column that contains the Layout Settings tab itself — move the tab to another column first.
-
-### 2. Global Style
-
-This section controls the visual aesthetic of the extension without affecting your structural layout.
-
-- **UI Theme** — Choose between **Sharp** (classic 0px corners with bottom glow), **Smooth** (rounded glassmorphism pills), **Minimal** (borderless transparent tabs with a 2px accent underline), and **Compact IDE** (dense 30px matte strip with an outer accent stripe).
-- **Tab Strip Mode** — Sets how tab strips behave. 
-  - *Normal*: Tabs are always visible.
-  - *Auto-Hide*: Tabs minimize to a thin line when the pane is expanded and reveal on hover.
-  - *Shy Mode*: Minimizes tabs to a thin line even when collapsed, appearing as a floating overlay on hover.
-- **Show Icons Only** — Hides all tab text labels, showing only icons for a minimalist look.
-- **Enable Animations** — Toggles the surgical animation system. When on, UI transitions are fluid. When off, PTMT's layout changes are instant, but internal tab content (like chat bubbles or third-party widgets) will still retain their native fluidity.
-- **Enable Shadows** — Toggles visual depth (box-shadows) on panes and menus.
-- **Use Wallpaper for Browser Tint** — Uses the active wallpaper’s average color for browser `theme-color`. Enabled by default. Turning it off uses `--ptmt-body-bg-color`. Visible window tint depends on browser support.
-- **Enable Blur Effect** — Toggles the backdrop-filter blur on glassmorphic elements.
-
-### Background & Theme
-
-- **Move BG Under Chat** — moves the SillyTavern background image (#bg1) underneath the chat area instead of behind the whole UI. When enabled, reveals a **Background Color** colour picker to set the area outside the chat.
-- **Theme Colors** — extra PTMT colour pickers for UI Background 2, Text Box Background, Tabs Color, and Tabs Background.
-- **Generate colors from background** — the wand button in Theme Colors samples the active background image and fills the SillyTavern/PTMT theme colour pickers automatically.
-- **Generated color roles** — the image supplies a seed hue. Related muted surfaces use an OKLCH tonal scale. Quoted text keeps the seed hue, italics use an analogous hue, and underlines use a split complementary accent. Each profile controls tone and chroma. Neutral images stay neutral. Text roles target at least 4.5:1 contrast against generated surfaces, with 7:1 for main text. Translucent surfaces over arbitrary wallpaper can change the visible contrast. Keep Auto Contrast Text Colors enabled for those cases.
-- **Palette Profile** — the dropdown beside the wand controls the generated palette style. *Alpha* profiles keep the main UI tint translucent; *Solid* profiles make the main UI tint opaque while leaving supporting generated colours mostly translucent.
-
-### Layout Actions
-
-- **Switch to Mobile Layout / Switch to Desktop Layout** — swaps between single-column mobile and full desktop mode. **Reloads the page.**
-- **Reset Layout to Default** — resets the tab arrangement to the built-in default. Your settings (theme, colours, etc.) are preserved. **Cannot be undone.**
-- **Keyboard shortcut** — press `Alt+Shift+R` outside text inputs to trigger the same reset confirmation.
+- **建立** — 拖曳窗格的 `⋮` 分離拖曳點，或右鍵點擊分頁列並選擇**將整個窗格浮動化**。
+- **移動與調整大小** — 拖曳浮動視窗的分頁列即可移動，拖曳任意邊緣或角落即可調整大小，在分頁列空白處連點兩下可最大化／還原。
+- **停靠與分割** — 將浮動視窗拖曳至任何已停靠窗格的分頁列即可分割該窗格，拖曳至另一個浮動視窗可合併兩者，或拖曳至**分割羅盤**任一區域即可重新停靠並還原原本的窗格檢視設定。
+- **自動清理** — 當浮動視窗內的最後一個分頁被移出時會自動關閉；調整瀏覽器視窗大小時，浮動視窗也會自動保持在可視範圍內。
 
 ---
 
-## Layout Settings — Extension CSS Overrides
+## 分割羅盤
 
-Tick **Extension CSS Overrides** to unlock a set of overrides that modify SillyTavern CSS on top of the normal theme.
+當您將分頁或浮動視窗拖曳到某個窗格的內容區域上方（分頁列下方）時，窗格中央會出現**分割羅盤**：
 
-When enabled, additional controls appear:
+- **中央** — 加入同一窗格成為新的分頁。
+- **▲ 上方／▼ 下方** — 上下分割該窗格，新窗格出現在上方或下方。
+- **◄ 左側／► 右側** — 左右分割該窗格，新窗格出現在左側或右側。
+- **外側邊緣箭頭** — 停靠於整個欄位的最上、最下、最左或最右側邊緣。
+- **相鄰目標** — 若旁邊已有分割窗格，額外出現的目標按鈕可讓您直接移入相鄰窗格。
 
-- **Avatar Sizes** button — opens a popup with text inputs for:
-  - *Chat Messages (Big Avatars)*: base height, base width, scale width factor, scale height factor.
-  - *Chat Messages (Normal)*: avatar size.
-  - *Character List*: avatar width, height, and scale factor.
-  - All fields accept valid CSS units: `px`, `%`, `vh`, `vw`, `em`, `rem`, `vmin`, `vmax`.
-  - A **Reset All** button restores all avatar values to defaults.
-- **Auto Contrast Text Colors** — automatically adjusts UI and chat text colour for contrast. Chat messages use their own adaptive calculation based on chat/message bubble backgrounds rather than the global UI background, so Dialogue Colorizer bubble colours and gradients stay readable.
+藍色預覽框會即時顯示放開後的落點位置。將游標移至目標區域預覽後放開即可確認。
 
 ---
 
-## Layout Settings — Dialogue Colorizer
+## 版面設定 — 全域控制
 
-Tints quoted dialogue text and/or chat bubble backgrounds using each character's avatar colour.
+開啟**版面設定**分頁（🔧 扳手圖示）即可存取所有全域設定。
 
-### Global Settings
+### 1. 全域版面
 
-- **Enable Dialogue Colorizer** — master switch for all colorizer effects.
-- **Reset colorizer** — resets all Dialogue Colorizer settings to defaults, including per-character and per-persona overrides.
+- **啟用訊息導覽軌** — 在聊天室邊緣顯示可點擊跳轉的訊息導覽圓點軌。
+- **自動開啟中欄第一個分頁** — 當所有中欄分頁都被摺疊時，自動開啟第一個分頁，避免畫面中央全空。
+- **顯示上下文用量狀態列** — 在聊天輸入區上方顯示彩色進度條，標示各項 Token 佔比（系統提示詞、提示詞、世界書、聊天紀錄、錨點與剩餘額度）。
+- **顯示世界書狀態列** — 以精簡狀態列即時顯示目前已觸發的世界書條目。
+- **同步角色頭像與表情** — 將表情圖片的更新同步反映至角色分頁圖示。
+- **調整大小時隱藏內容（Chrome 最佳化）** — 拖拉欄位或窗格大小時暫時隱藏大量內容，避免瀏覽器卡頓。
+- **反轉分頁方向（靠右／靠下）** — 全域反轉分頁排列順序，並將操作按鈕移至分頁列另一端。
+- **顯示「所有分頁」按鈕／顯示「最大化」按鈕／顯示「分離拖曳點」** — 全域控制這 3 個窗格操作按鈕的顯示與否（亦可於個別窗格設定覆蓋）。
 
-When the master switch is off, the Characters and Personas (User) sub-sections are hidden.
+> **顯示左欄**與**顯示右欄**開關直接位於下方版面編輯器的「左欄」與「右欄」標題列中。若該欄位包含「版面設定」分頁本身，則無法隱藏——請先將其移至其他欄位。
 
-**Characters sub-section:**
-- *Colorize Target* — choose what gets tinted: *Quoted Text Only*, *Chat Bubbles Only*, or *Both*.
-- *Dialogue Color Source* — extract from avatar (*Avatar Vibrant*) or use a fixed *Static Color*.
-- *Dialogue Static Color* — colour picker (shown when Static Color is selected).
-- *Bubble Color Mode*:
-  - *Avatar Light* — uses the lightest colour from the avatar palette.
-  - *Avatar Dark* — uses the darkest colour from the avatar palette.
-  - *Static* — uses the two Bubble Static Colors.
-  - *Gradient* — builds a two-colour gradient from the avatar palette, using the inner lightness pair when enough colours are available.
-- *Gradient Angle* — shown for Gradient. Global settings only control the angle; the gradient colours are chosen automatically from each avatar.
-- *Bubble Static Colors* — two colour pickers shown for Static mode.
-- *Bubble Opacity* — slider (0–100 %) for character bubble backgrounds.
+### 2. 全域樣式
 
-**Personas (User) sub-section** — same controls as Characters, but stored separately and applied to the user's persona avatar.
+此區塊控制外觀視覺風格，不影響您的版面結構。
 
-### Personal Dialogue Colorizer
+- **介面主題** — 可選擇**俐落（Sharp）**（經典直角配底部光暈）、**圓潤（Smooth）**（圓角毛玻璃膠囊風格）、**極簡（Minimal）**（無框透明分頁配 2px 強調底線）或**緊湊 IDE（Compact IDE）**（精簡 30px 霧面分頁列配外側強調條）。
+- **分頁列模式** — 設定分頁列的顯示行為：
+  - *標準*：分頁列永遠顯示。
+  - *自動隱藏*：窗格展開時縮成細線，游標移上時展開。
+  - *精簡隱藏*：即使窗格已摺疊也縮成細線，游標移上時以浮動層展開。
+- **僅顯示圖示** — 隱藏所有分頁文字標籤，僅保留圖示以打造極簡介面。
+- **啟用動畫效果** — 開啟流暢的介面轉場動畫；關閉後 PTMT 版面切換為即時生效，但不影響聊天氣泡或第三方擴充本身的原有動畫。
+- **啟用陰影效果** — 開關窗格與選單的立體陰影效果。
+- **使用背景圖作為瀏覽器色調** — 取樣目前背景圖的平均色作為瀏覽器 `theme-color`（預設開啟）；關閉後改用 `--ptmt-body-bg-color`。實際視窗著色效果視瀏覽器支援度而定。
 
-Override the global dialogue colorizer settings for individual characters or personas:
+### 背景與主題配色
 
-- **Character Editor** — At the top of a character's bio section, find the **Character Dialogue Colorizer** panel with a toggle to enable personal settings.
-- **Character Palette** — above Character Dialogue Colorizer, use the wand button to generate the same Theme Colors from the current character image instead of the background. The selector beside it uses the same palette profiles as the background generator.
-- **Persona Management** — In the persona selector, find the **Persona Dialogue Colorizer** panel with a toggle to enable personal settings.
+- **將背景圖移至聊天室下方** — 將 SillyTavern 背景圖（`#bg1`）移至聊天區底下，而非鋪滿整個介面。開啟後會顯示**背景顏色**選色器，可設定聊天區以外的背景色。
+- **主題配色** — 在 SillyTavern 原生主題色設定中額外提供「介面背景 2」、「輸入框背景」、「分頁文字顏色」與「分頁背景顏色」選色器。
+- **從背景圖片產生配色** — 主題配色旁的魔杖按鈕可自動取樣目前背景圖片並填入 SillyTavern 與 PTMT 的主題色。
+- **自動配色規則** — 由圖片擷取種子色相，並以 OKLCH 明度階建立柔和表面色；引號文字維持種子色相、斜體採用鄰近色、底線採用分裂互補色；灰階圖片保持無彩色。內文目標對比度至少 7:1，強調字色至少 4.5:1。若搭配半透明背景與多變桌布，建議同時開啟「自動調整文字對比色」。
+- **配色風格** — 魔杖旁的下拉選單可切換風格；*半透明*風格保留主介面透視感，*不透明*風格則讓主介面底色完全不透明。
 
-When enabled, both provide these controls (in order):
-1. **Colorize Target** — override global target setting
-2. **Dialogue Color Source** — avatar-extracted or static colour for dialogue
-3. **Dialogue Static Color** — shown when Static Color is selected
-4. **Bubble Color Mode** — Avatar Light, Avatar Dark, Static, or Gradient
-5. **Bubble Static Colors** — shown when Static is selected
-6. **Gradient Editor** — shown when Gradient is selected; lets you adjust colours, stop positions, and angle for this specific character or persona
-7. **Char/User Bubble Opacity** — opacity override for this character or persona
+### 版面操作
 
-Gradient starts from the avatar palette. If at least four colours are extracted, PTMT uses the second-darkest and second-lightest colours; with fewer colours, it falls back to the available darkest/lightest pair. Auto Contrast Text Colors evaluates message text against those bubble colours/gradients separately from the global UI background.
-
-Settings are saved automatically and persist across sessions. Disable the toggle to revert to global settings for that character or persona.
-
-After the v0.11.5 colorizer rewrite, old per-character and per-persona overrides are reset once because the storage keys changed. Global Dialogue Colorizer settings are preserved.
-
-Generated palettes update the colour pickers visually, but translucent theme colours remain saved as `rgba(...)` so alpha is preserved.
+- **切換為行動版面／切換為桌面版面** — 在單欄行動模式與完整桌面模式之間切換（**會重新整理頁面**）。
+- **重設版面為預設值** — 將分頁排列與版面設定恢復為出廠預設值（**無法復原**）。
+- **快捷鍵** — 在非文字輸入框狀態下按 `Alt+Shift+R` 即可觸發相同的重設確認視窗。
 
 ---
 
-## The Layout Editor
+## 版面設定 — CSS 樣式覆蓋
 
-At the bottom of Layout Settings is the **Layout Editor** — a visual map of all your tabs.
+勾選**啟用 CSS 樣式覆蓋**後，會解鎖套用在原主題之上的 SillyTavern 樣式強化項目，並顯示額外控制項：
 
-### Columns
-
-Each column (Left, Center, Right) is shown as a labelled box. **Left Column** and **Right Column** include an inline toggle switch right in the column header to show or hide that column (dimmed with `(Hidden)` when off).
-
-### Panes
-
-Each pane appears as a box inside its column. Drag a pane by its **☰ header handle** to move or split the entire pane onto another pane (top/bottom/left/right edge = split, center = merge) or into an empty column. The header also displays status icons alongside a **⚙ gear button** that opens **Pane Settings**:
-- **Minimum Panel Width (px)** — smallest width the pane may shrink to during resize (`40–1200px`).
-- **When Expanded** — tab strip orientation while the pane is open: Auto, Horizontal, or Vertical.
-- **When Collapsed** — tab strip orientation while the pane is collapsed: Auto, Horizontal, or Vertical.
-- **Content Order** — whether the tab strip appears before (*Tabs First*) or after (*Content First*) the panel body.
-- **Tab Direction** — Start → End (default) or End → Start (flipped).
-- **Icons Only** — hide tab labels in just this pane to save space.
-- **Tab Strip Mode** — override the global visibility behavior for this specific pane (Normal, Auto-Hide, or Shy).
-- **Action Button Toggles** — individually show or hide the All Tabs button, Maximize button, and Undock Handle for this pane.
-
-### Tabs in the Editor
-
-Each tab in a pane is shown as a draggable chip with:
-- **☰ drag handle** — drag to reorder within the pane, or drag to a different pane/column (works with both mouse and touch).
-- **Icon button** — click to open an emoji/icon picker so you can change the tab icon.
-- **Tab name** — the current label.
-- **⚙ gear button** — opens the **Tab Settings popup**:
-  - Rename the tab.
-  - Pick a custom accent colour.
-
-### Split Containers
-
-When a column has a split (two panes stacked or side-by-side), you'll see a **Split Container** box with 3 compact cycle icon buttons:
-- **Expanded** — layout direction when the split is open (Auto, Vertical, Horizontal).
-- **Collapsed** — layout direction when the split is collapsed (Auto, Vertical, Horizontal).
-- **Sizing Strategy** — how new splits divide space (Split Reference 50/50, Equal Distribution, or Proportional).
-
-### Pending Tabs
-
-**Pending Tabs** are placeholders for panels that PTMT expects to appear later.
-
-Some SillyTavern panels do not exist when PTMT first restores your layout. For example, an avatar zoom window or gallery image popout is only created after you click an avatar or open an image. PTMT cannot put that panel into a normal tab until the panel actually exists, so it keeps a **Pending Tab** as a reminder: "when this panel appears, put it here."
-
-In simple terms:
-- **Normal tabs** are real tabs for panels that can be placed now.
-- **Pending tabs** are waiting spots for temporary or late-created panels.
-- When the matching panel appears, PTMT automatically turns the pending entry into a real tab.
-- Pending tabs are not broken tabs. They are watchers/listeners for panels that have not appeared yet.
-
-You can drag pending tabs between **Pending Tabs** sections to choose where those future panels should open. Pending tabs do not mix with normal tabs in the editor.
-
-### Hidden Tabs
-
-A **Hidden Tabs** storage section at the bottom holds tabs you've intentionally removed from the layout. Drag them back to any pane to restore them, or drag live tabs here to hide them.
-
-> The Layout Settings and Info & Guide tabs cannot be hidden or moved to hidden/pending storage.
+- **頭像尺寸**按鈕 — 開啟設定視窗，可自訂：
+  - *聊天訊息（大頭像模式）*：基準高度、基準寬度、寬度倍率、高度倍率。
+  - *聊天訊息（一般模式）*：頭像大小。
+  - *角色列表*：頭像寬度、頭像高度與縮放倍率。
+  - 所有欄位皆支援有效的 CSS 單位：`px`、`%`、`vh`、`vw`、`em`、`rem`、`vmin`、`vmax`。
+  - 點擊**全部重設**可恢復所有頭像預設值。
+- **自動調整文字對比色** — 自動依底色調整介面與聊天文字對比度。聊天訊息會獨立依氣泡底色與漸層計算，確保對話上色器啟用時文字依然清晰易讀。
 
 ---
 
-## Right-Click Context Menu
+## 版面設定 — 對話上色器
 
-Right-clicking (or **long-pressing** on phones/tablets) opens PTMT context menus. Press `Esc` or tap outside to close.
+依各角色的頭像顏色自動為引號對話文字與／或對話氣泡上色。
 
-- **Right-click a tab** → **Edit Tab** (rename, icon, colour) or **Hide Tab** (sends the tab to Hidden Tabs in the Layout Editor; drag it back to restore).
-- **Right-click an empty area of the tab strip or the action buttons** → **Edit Pane**, **Maximize / Restore Pane**, **Float Entire Pane**, **Tab Direction**, **Icons Only / Show Labels**, and **Tab Strip Mode** (cycles Normal → Auto-Hide → Shy for that pane).
+### 全域設定
+
+- **啟用對話上色器** — 所有上色效果的總開關。
+- **重設上色器** — 將所有對話上色器設定重設為預設值，包含個別角色與個別人設的自訂設定。
+
+關閉總開關時，「角色」與「人設（使用者）」子區塊會自動隱藏。
+
+**角色子區塊：**
+- *上色目標* — 選擇套用範圍：*僅引號對話文字*、*僅對話氣泡*或*兩者皆套用*。
+- *對話顏色來源* — 從頭像自動擷取（*頭像鮮豔色*）或使用*固定顏色*。
+- *對話固定顏色* — 選擇固定顏色時顯示的選色器。
+- *氣泡顏色模式*：
+  - *頭像淺色* — 使用頭像色票中最淺的顏色。
+  - *頭像深色* — 使用頭像色票中最深的顏色。
+  - *固定色* — 使用自訂的兩個氣泡固定顏色。
+  - *漸層* — 從頭像色票自動建立雙色漸層。
+- *漸層角度* — 選擇漸層時顯示；全域設定僅控制角度，顏色會自動依各角色頭像擷取。
+- *氣泡固定顏色* — 選擇固定色時顯示的雙選色器。
+- *氣泡不透明度* — 調整角色對話氣泡背景的不透明度（0–100%）。
+
+**人設（使用者）子區塊** — 提供與角色相同的設定項目，獨立儲存並套用於使用者人設頭像。
+
+### 個別角色／人設專屬配色
+
+可針對單一角色或人設覆蓋全域對話上色器設定：
+
+- **角色編輯器** — 在角色簡介區最上方可找到**角色對話上色器**折疊面板，勾選「使用個別專屬配色」即可自訂。
+- **角色配色產生器** — 位於角色對話上色器上方，點擊魔杖即可直接從目前角色圖片產生整套介面主題配色。
+- **人設管理** — 在人設選擇器上方可找到**人設對話上色器**折疊面板，勾選即可針對目前人設覆蓋全域設定。
+
+所有設定皆會自動儲存並跨工作階段保留；取消勾選即可恢復套用全域設定。
 
 ---
 
-## Resetting the Layout
+## 版面編輯器
 
-If something breaks or the UI looks wrong:
+版面設定最下方是**版面編輯器**，以視覺化方式呈現所有分頁配置。
 
-1. Open **Layout Settings**
-2. Click **Reset Layout to Default**
+### 欄位
 
-Or press `Alt+Shift+R` while focus is not inside a text input.
+左欄、中欄、右欄分別以框線區塊呈現。**左欄**與**右欄**標題內建勾選框，可直接切換顯示或隱藏（關閉時會變暗並標註「（已隱藏）」）。
 
-This restores the default tab arrangement after confirmation. Your theme, colours, and other settings are not affected.
+### 窗格
+
+每個窗格在欄位內以卡片顯示。拖曳窗格的 **☰ 標題列**即可將整個窗格移動或分割到其他窗格（上／下／左／右邊緣 = 分割，中央 = 合併）或空白欄位。標題列亦顯示目前的狀態圖示與 **⚙ 齒輪按鈕**，點擊可開啟**窗格設定**：
+- **面板最小寬度（px）** — 調整大小時允許縮小的最小寬度（`40–1200px`）。
+- **展開時／摺疊時** — 窗格展開或摺疊時的分頁列方向（自動、水平、垂直）。
+- **內容順序** — 分頁列位於內容區之前（*分頁優先*）或之後（*內容優先*）。
+- **分頁方向** — 從開頭（左／上）或尾端（右／下）排列。
+- **僅顯示圖示** — 僅在此窗格隱藏分頁文字標籤。
+- **分頁列模式** — 覆蓋此窗格的分頁列顯示模式（標準、自動隱藏、精簡隱藏）。
+- **操作按鈕顯示開關** — 個別顯示或隱藏此窗格的「所有分頁」、「最大化」與「分離拖曳點」按鈕。
+
+### 編輯器中的分頁
+
+每個分頁皆以可拖曳項目呈現：
+- **☰ 拖曳手把** — 拖曳調整順序，或移動至其他窗格與欄位（支援滑鼠與觸控）。
+- **圖示按鈕** — 點擊開啟圖示選擇器以更換分頁圖示。
+- **分頁名稱** — 目前顯示的分頁標籤。
+- **⚙ 齒輪按鈕** — 開啟**分頁設定**視窗，可重新命名、更換圖示或設定強調顏色。
+
+### 分割容器
+
+當欄位內存在分割時，會顯示**分割容器**框並附帶 3 個快速切換按鈕：
+- **展開方向** — 展開時的分割方向（自動、垂直、水平）。
+- **摺疊方向** — 摺疊時的分割方向（自動、垂直、水平）。
+- **尺寸策略** — 新增分割時的空間分配方式（對半分割 50/50、平均分配、按比例分配）。
+
+### 待載入分頁
+
+**待載入分頁**是用來預留給「稍後才會出現的動態面板」的佔位項目。
+
+部分 SillyTavern 面板在剛開啟網頁時並不存在（例如點開放大頭像、圖庫彈窗或部分動態載入的擴充功能面板），要等您觸發後才會建立。因此 PTMT 會先以**待載入分頁**記住：「等這個面板出現時，就放到這裡」。
+
+- **一般分頁**是已存在的實際分頁。
+- **待載入分頁**是等待動態面板出現的預留位置，並非損壞的分頁。
+- 您可以在不同欄位的「待載入分頁」區塊間拖曳，決定這些面板日後出現時要停靠在哪裡。
+
+### 隱藏分頁
+
+最下方的**隱藏分頁**暫存區用來放置您主動隱藏的分頁。將現有分頁拖入即可隱藏，從中拖回任一窗格即可還原。
+
+> 「版面設定」與「說明與指南」為系統必要分頁，無法隱藏或移入待載入／隱藏區。
 
 ---
 
-## Mobile Mode
+## 右鍵選單
 
-Click **Switch to Mobile Layout** in Layout Settings. PTMT collapses everything into a single-column, touch-friendly layout with icon-only tabs. Switch back with **Switch to Desktop Layout**. Both actions reload the page.
+點擊滑鼠右鍵（手機／平板為**長按**）可開啟 PTMT 右鍵選單，按 `Esc` 或點擊外部區域即可關閉。
 
-While PTMT is active, SillyTavern's default `mobile-styles.css` is disabled/removed so it cannot override the PTMT layout.
+- **右鍵點擊分頁** → **編輯分頁**（改名、圖示、顏色）、**將分頁浮動化為視窗**、**最大化／還原窗格**或**隱藏分頁**。
+- **右鍵點擊分頁列空白處或操作按鈕** → **編輯窗格**、**最大化／還原窗格**、**將整個窗格浮動化**、**分頁方向**、**僅顯示圖示／顯示文字標籤**與**分頁列模式**快速切換。
 
 ---
 
-## Notes
+## 重設版面
 
-- After major PTMT updates the layout may reset automatically if the internal snapshot format changed.
-- If a new extension's tab doesn't appear after installing it, try **Reset Layout to Default**.
-- **Pending Tabs** are waiting spots for panels that only appear after an action, such as clicking an avatar or opening a temporary extension panel. They become real tabs when the matching panel appears.
+如果版面跑版或操作異常：
+
+1. 開啟**版面設定**
+2. 點擊**重設版面為預設值**
+
+或在非文字輸入狀態下直接按 `Alt+Shift+R`。確認後即可恢復出廠預設版面。
+
 ---
 
-## Help & Support
+## 行動模式
+
+在版面設定中點擊**切換為行動版面**，PTMT 會將全部面板整併為單欄觸控介面並切換為僅圖示分頁；點擊**切換為桌面版面**即可切回。兩者皆會重新整理頁面。
+
+PTMT 啟用期間會停用 SillyTavern 原生的 `mobile-styles.css`，避免與 PTMT 版面衝突。
+
+---
+
+## 支援與回報
 
 - [💬 Discord — IceFog's AI Brew Bar](https://discord.gg/2tJcWeMjFQ)
-- [🐛 GitHub Issues](https://github.com/IceFog72/SillyTavern-ProbablyTooManyTabs/issues)
+- [🐛 GitHub Issues（原專案）](https://github.com/IceFog72/SillyTavern-ProbablyTooManyTabs/issues)

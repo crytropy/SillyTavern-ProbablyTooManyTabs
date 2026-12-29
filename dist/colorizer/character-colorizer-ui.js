@@ -24,19 +24,19 @@ let characterPendingSave = null;
 let personaPendingSave = null;
 let initialized = false;
 const sourceOptions = [
-    { value: 'avatar_vibrant', label: 'Avatar Vibrant' },
-    { value: 'static_color', label: 'Static Color' },
+    { value: 'avatar_vibrant', label: '頭像鮮豔色' },
+    { value: 'static_color', label: '固定顏色' },
 ];
 const bubbleOptions = [
-    { value: 'avatar_light', label: 'Avatar Light' },
-    { value: 'avatar_dark', label: 'Avatar Dark' },
-    { value: 'static_color', label: 'Static' },
-    { value: 'gradient', label: 'Gradient' },
+    { value: 'avatar_light', label: '頭像淺色' },
+    { value: 'avatar_dark', label: '頭像深色' },
+    { value: 'static_color', label: '固定色' },
+    { value: 'gradient', label: '漸層' },
 ];
 const targetOptions = [
-    { value: '1', label: 'Quoted Text Only' },
-    { value: '2', label: 'Chat Bubbles Only' },
-    { value: '3', label: 'Both' },
+    { value: '1', label: '僅引號對話文字' },
+    { value: '2', label: '僅對話氣泡' },
+    { value: '3', label: '兩者皆套用' },
 ];
 function ensureColorPickerLoaded() {
     if (typeof customElements === 'undefined' || customElements.get('toolcool-color-picker'))
@@ -128,7 +128,7 @@ function createColorizerUI({ persona = false } = {}) {
         className: 'inline-drawer flex-container flexFlowColumn flexNoGap',
     });
     const header = el('div', { className: 'inline-drawer-toggle inline-drawer-header padding0 gap5px standoutHeader' });
-    const title = el('div', { className: 'title_restorable flexGap5 wide100p' }, el('span', { className: 'flex1' }, persona ? 'Persona Dialogue Colorizer' : 'Character Dialogue Colorizer'));
+    const title = el('div', { className: 'title_restorable flexGap5 wide100p' }, el('span', { className: 'flex1' }, persona ? '人設對話上色器' : '角色對話上色器'));
     const icon = el('div', { className: 'inline-drawer-icon fa-solid interactable down fa-circle-chevron-down', tabindex: '0', role: 'button' });
     header.append(title, el('div', { className: 'flex-container widthFitContent' }, icon));
     const wrapper = el('div', { className: 'inline-drawer-content', style: 'display:none;' });
@@ -136,27 +136,27 @@ function createColorizerUI({ persona = false } = {}) {
     wrapper.appendChild(content);
     container.append(header, wrapper);
     const enable = el('input', { id: `${prefix}-enable`, type: 'checkbox' });
-    const enableRow = el('div', { className: 'ptmt-colorizer-enable' }, enable, label('Use personal colors', enable.id));
+    const enableRow = el('div', { className: 'ptmt-colorizer-enable' }, enable, label('使用個別專屬配色', enable.id));
     content.appendChild(enableRow);
     const section = el('div', { className: 'ptmt-personal-colorizer-settings', style: 'display:none;' });
     const target = createSelect(`${prefix}-target`, targetOptions, '3');
-    section.appendChild(row(label('Apply colors to', target.id), target));
-    const dialogueGroup = group('Dialogue');
-    const bubbleGroup = group('Bubble');
+    section.appendChild(row(label('上色目標', target.id), target));
+    const dialogueGroup = group('對話文字');
+    const bubbleGroup = group('對話氣泡');
     section.append(dialogueGroup, bubbleGroup);
     const dialogSource = createSelect(`${prefix}-dialog-src`, sourceOptions, 'avatar_vibrant');
-    dialogueGroup.appendChild(row(label('Color source', dialogSource.id), dialogSource));
-    const dialogStatic = createPicker(`${prefix}-dialog-static`, defaultColor, 'Dialogue Static Color');
-    const dialogStaticRow = row(label('Speech color', dialogStatic.id), dialogStatic);
+    dialogueGroup.appendChild(row(label('顏色來源', dialogSource.id), dialogSource));
+    const dialogStatic = createPicker(`${prefix}-dialog-static`, defaultColor, '對話固定顏色');
+    const dialogStaticRow = row(label('對話顏色', dialogStatic.id), dialogStatic);
     dialogueGroup.appendChild(dialogStaticRow);
     const bubbleMode = createSelect(`${prefix}-bubble-mode`, bubbleOptions, 'gradient');
     const bubbleSwatch = el('span', {
         className: 'ptmt-bubble-swatch',
         style: 'display:none;width:20px;height:20px;border-radius:3px;border:1px solid #888;margin-left:6px;vertical-align:middle;background:#888;',
     });
-    bubbleGroup.appendChild(row(label('Background', bubbleMode.id), el('div', { className: 'ptmt-colorizer-mode' }, bubbleMode, bubbleSwatch)));
-    const bubbleStatic = createPicker(`${prefix}-bubble-static-1`, defaultColor, 'Bubble Static Color');
-    const bubbleStaticRow = row(label('Bubble color', bubbleStatic.id), bubbleStatic);
+    bubbleGroup.appendChild(row(label('背景模式', bubbleMode.id), el('div', { className: 'ptmt-colorizer-mode' }, bubbleMode, bubbleSwatch)));
+    const bubbleStatic = createPicker(`${prefix}-bubble-static-1`, defaultColor, '氣泡固定顏色');
+    const bubbleStaticRow = row(label('氣泡顏色', bubbleStatic.id), bubbleStatic);
     bubbleGroup.appendChild(bubbleStaticRow);
     const gradientRow = el('div', { className: 'ptmt-colorizer-gradient', style: 'display:none;' });
     const gradientEditor = new GradientEditor({
@@ -179,11 +179,11 @@ function createColorizerUI({ persona = false } = {}) {
     opacity.addEventListener('input', () => {
         opacityValue.textContent = `${Math.round(Number(opacity.value) * 100)}%`;
     });
-    bubbleGroup.appendChild(row(label('Opacity', opacity.id), el('div', { className: 'ptmt-colorizer-opacity' }, opacity, opacityValue)));
+    bubbleGroup.appendChild(row(label('不透明度', opacity.id), el('div', { className: 'ptmt-colorizer-opacity' }, opacity, opacityValue)));
     content.appendChild(section);
     const reset = el('button', {
         id: `${prefix}-reset`, type: 'button', className: 'ptmt-colorizer-reset',
-        textContent: 'Reset all colors', title: 'Restore all personal color settings to defaults',
+        textContent: '重設所有顏色', title: '將個別配色重設為預設值',
     });
     content.appendChild(el('div', { className: 'ptmt-colorizer-actions' }, reset));
     reset.addEventListener('click', () => resetPersonalColors(persona));

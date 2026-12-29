@@ -7,7 +7,7 @@ export function showStartupScreen() {
     screen.id = 'ptmt-startup-screen';
     screen.setAttribute('role', 'status');
     screen.setAttribute('aria-live', 'polite');
-    screen.textContent = 'Loading layout…';
+    screen.textContent = '正在載入版面…';
     document.body.appendChild(screen);
     // A failed app startup must not leave the interface permanently covered.
     timeout = setTimeout(cleanupStartupScreen, 30000);

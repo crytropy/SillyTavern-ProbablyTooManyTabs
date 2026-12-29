@@ -68,20 +68,20 @@ const updateStatusBar = debounce(async function () {
             const segment = document.createElement('div');
             segment.className = `csb-segment ${colorClass}`;
             segment.style.width = `${percentage}%`;
-            segment.title = `${label}: ${numTokens} tokens (${percentage.toFixed(1)}%)`;
+            segment.title = `${label}：${numTokens} tokens (${percentage.toFixed(1)}%)`;
             scaleBar.appendChild(segment);
         };
         if (params.this_main_api === 'openai') {
-            createSegment(params.oaiSystemTokens, 'csb-system', 'System');
-            createSegment(params.oaiPromptTokens, 'csb-prompt', 'Prompt');
-            createSegment(params.worldInfoStringTokens, 'csb-world', 'World');
-            createSegment(params.ActualChatHistoryTokens, 'csb-chat', 'Chat');
+            createSegment(params.oaiSystemTokens, 'csb-system', '系統提示詞');
+            createSegment(params.oaiPromptTokens, 'csb-prompt', '提示詞');
+            createSegment(params.worldInfoStringTokens, 'csb-world', '世界書');
+            createSegment(params.ActualChatHistoryTokens, 'csb-chat', '聊天紀錄');
         }
         else {
-            createSegment(params.storyStringTokens, 'csb-prompt', 'Prompt');
-            createSegment(params.worldInfoStringTokens, 'csb-world', 'World');
-            createSegment(params.ActualChatHistoryTokens, 'csb-chat', 'Chat');
-            createSegment(params.allAnchorsTokens, 'csb-anchors', 'Anchors');
+            createSegment(params.storyStringTokens, 'csb-prompt', '提示詞');
+            createSegment(params.worldInfoStringTokens, 'csb-world', '世界書');
+            createSegment(params.ActualChatHistoryTokens, 'csb-chat', '聊天紀錄');
+            createSegment(params.allAnchorsTokens, 'csb-anchors', '錨點');
         }
         const remaining = maxContext - usedTokens;
         if (remaining > 0) {
@@ -89,7 +89,7 @@ const updateStatusBar = debounce(async function () {
             const remSegment = document.createElement('div');
             remSegment.className = 'csb-segment csb-remaining';
             remSegment.style.width = `${remPercentage}%`;
-            remSegment.title = `Remaining: ${remaining} tokens (${remPercentage.toFixed(1)}%)`;
+            remSegment.title = `剩餘：${remaining} tokens (${remPercentage.toFixed(1)}%)`;
             scaleBar.appendChild(remSegment);
         }
     }
@@ -129,10 +129,10 @@ let worldInfoStatusBarElement = null;
 let currentWorldInfoEntries = [];
 const getWIStrategy = (entry) => {
     if (entry.constant === true)
-        return { emoji: '🔵', label: 'constant' };
+        return { emoji: '🔵', label: '常駐啟用' };
     if (entry.vectorized === true)
-        return { emoji: '🔗', label: 'vectorized' };
-    return { emoji: '🟢', label: 'normal' };
+        return { emoji: '🔗', label: '向量觸發' };
+    return { emoji: '🟢', label: '關鍵字觸發' };
 };
 function removeWorldInfoTooltip() {
     document.querySelector('.ptmt-wi-tooltip')?.remove();
@@ -180,7 +180,7 @@ const renderWorldInfoStatusBar = debounce(function () {
     worldInfoStatusBarElement.innerHTML = '';
     const groupedByWorld = Object.create(null);
     for (const entry of currentWorldInfoEntries) {
-        const world = entry.world || 'Unknown';
+        const world = entry.world || '未知';
         (groupedByWorld[world] ||= []).push(entry);
     }
     for (const [worldName, entries] of Object.entries(groupedByWorld)) {
@@ -199,7 +199,7 @@ const renderWorldInfoStatusBar = debounce(function () {
             stratEl.className = 'ptmt-wi-strategy';
             const strategy = getWIStrategy(entry);
             stratEl.textContent = strategy.emoji;
-            stratEl.title = `Strategy: ${strategy.label}`;
+            stratEl.title = `觸發方式：${strategy.label}`;
             entryEl.appendChild(stratEl);
             const keyEl = document.createElement('span');
             keyEl.className = 'ptmt-wi-key';
@@ -214,7 +214,7 @@ const renderWorldInfoStatusBar = debounce(function () {
                 const stickyEl = document.createElement('span');
                 stickyEl.className = 'ptmt-wi-sticky';
                 stickyEl.textContent = `📌${entry.sticky}`;
-                stickyEl.title = `Sticky for ${entry.sticky} more rounds`;
+                stickyEl.title = `常駐剩餘 ${entry.sticky} 回合`;
                 entryEl.appendChild(stickyEl);
             }
             entriesList.appendChild(entryEl);

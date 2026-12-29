@@ -38,13 +38,13 @@ export function openTabSettingsDialog(manager, sourceId, tabElement, _tabRow, _i
         value: currentTitle,
         id: 'ptmt-ts-title',
         className: 'text_edit',
-        placeholder: 'Enter tab name...',
+        placeholder: '輸入分頁名稱…',
     });
     const iconBtn = el('button', {
         className: 'ptmt-icon-picker-btn',
         id: 'ptmt-ts-icon-btn',
         type: 'button',
-        title: 'Choose icon',
+        title: '選擇圖示',
     });
     const colorValue = (currentColor && currentColor.length >= 7) ? currentColor : '#000000';
     // Ensure toolcool-color-picker script is loaded
@@ -68,22 +68,22 @@ export function openTabSettingsDialog(manager, sourceId, tabElement, _tabRow, _i
         id: 'ptmt-ts-save',
         className: 'ptmt-vs-button primary',
         type: 'button',
-    }, el('i', { className: 'fa-solid fa-floppy-disk', style: { marginRight: '6px' } }), 'Save');
+    }, el('i', { className: 'fa-solid fa-floppy-disk', style: { marginRight: '6px' } }), '儲存');
     const cancelBtn = el('button', {
         id: 'ptmt-ts-cancel',
         className: 'ptmt-vs-button secondary',
         type: 'button',
-    }, 'Cancel');
+    }, '取消');
     const footer = el('div', { className: 'ptmt-vs-footer' }, saveBtn, cancelBtn);
-    const dialog = el('div', { id: 'ptmt-tab-settings-dialog', className: 'ptmt-view-settings-dialog' }, el('div', { className: 'ptmt-vs-content' }, el('h3', { className: 'ptmt-vs-title' }, el('i', { className: 'fa-solid fa-tag', style: { marginRight: '8px' } }), 'Tab Settings'), el('div', { className: 'ptmt-vs-section' }, el('h4', { className: 'ptmt-vs-section-title' }, el('i', { className: 'fa-solid fa-id-card', style: { marginRight: '6px' } }), 'Identification'), el('div', { className: 'ptmt-vs-id-section', style: { padding: '0' } }, el('div', { className: 'ptmt-vs-label', style: { margin: '0' } }, 'Internal ID'), el('div', { className: 'ptmt-vs-id-display', style: { margin: '0' } }, el('span', { className: 'ptmt-vs-id-value' }, sourceId), el('button', {
+    const dialog = el('div', { id: 'ptmt-tab-settings-dialog', className: 'ptmt-view-settings-dialog' }, el('div', { className: 'ptmt-vs-content' }, el('h3', { className: 'ptmt-vs-title' }, el('i', { className: 'fa-solid fa-tag', style: { marginRight: '8px' } }), '分頁設定'), el('div', { className: 'ptmt-vs-section' }, el('h4', { className: 'ptmt-vs-section-title' }, el('i', { className: 'fa-solid fa-id-card', style: { marginRight: '6px' } }), '識別資訊'), el('div', { className: 'ptmt-vs-id-section', style: { padding: '0' } }, el('div', { className: 'ptmt-vs-label', style: { margin: '0' } }, '內部 ID'), el('div', { className: 'ptmt-vs-id-display', style: { margin: '0' } }, el('span', { className: 'ptmt-vs-id-value' }, sourceId), el('button', {
         className: 'ptmt-vs-copy-btn',
-        title: 'Copy ID to clipboard',
+        title: '複製 ID 到剪貼簿',
         type: 'button',
-    }, el('i', { className: 'fa-solid fa-copy', style: { marginRight: '4px' } }))))), el('div', { className: 'ptmt-vs-section' }, el('h4', { className: 'ptmt-vs-section-title' }, el('i', { className: 'fa-solid fa-palette', style: { marginRight: '6px' } }), 'Appearance'), createField('Tab Title', 'Custom name displayed on the tab', titleInput), createField('Tab Icon', 'Click to choose FontAwesome icon', iconBtn), el('div', { className: 'ptmt-vs-field' }, el('label', { className: 'ptmt-vs-label' }, 'Highlight Color'), el('div', { className: 'ptmt-vs-input-wrapper' }, colorInput, el('button', {
+    }, el('i', { className: 'fa-solid fa-copy', style: { marginRight: '4px' } }))))), el('div', { className: 'ptmt-vs-section' }, el('h4', { className: 'ptmt-vs-section-title' }, el('i', { className: 'fa-solid fa-palette', style: { marginRight: '6px' } }), '外觀'), createField('分頁標題', '顯示在分頁上的自訂名稱', titleInput), createField('分頁圖示', '點擊以選擇 FontAwesome 圖示', iconBtn), el('div', { className: 'ptmt-vs-field' }, el('label', { className: 'ptmt-vs-label' }, '強調顏色'), el('div', { className: 'ptmt-vs-input-wrapper' }, colorInput, el('button', {
         className: 'ptmt-vs-button ptmt-ts-color-reset',
         id: 'ptmt-ts-color-reset',
         type: 'button',
-        title: 'Reset to default',
+        title: '重設為預設值',
     }, el('i', { className: 'fa-solid fa-rotate-right', style: { marginRight: '4px' } }))))), footer));
     // Setup copy button
     const copyBtn = dialog.querySelector('.ptmt-vs-copy-btn');

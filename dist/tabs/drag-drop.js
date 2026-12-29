@@ -88,14 +88,14 @@ function getOrCreateCompass() {
       <div class="ptmt-compass-zone ptmt-compass-right"  data-zone="right" ><i class="fa-solid fa-caret-right"></i></div>
     </div>
     <div class="ptmt-compass-zone ptmt-compass-bottom"  data-zone="bottom" ><i class="fa-solid fa-caret-down"></i></div>
-    <div class="ptmt-compass-zone ptmt-compass-existing ptmt-compass-existing-top"    data-zone="existing-top"   title="Move to existing pane above"><i class="fa-solid fa-window-restore"></i></div>
-    <div class="ptmt-compass-zone ptmt-compass-existing ptmt-compass-existing-bottom" data-zone="existing-bottom" title="Move to existing pane below"><i class="fa-solid fa-window-restore"></i></div>
-    <div class="ptmt-compass-zone ptmt-compass-existing ptmt-compass-existing-left"   data-zone="existing-left"   title="Move to existing pane on the left"><i class="fa-solid fa-window-restore"></i></div>
-    <div class="ptmt-compass-zone ptmt-compass-existing ptmt-compass-existing-right"  data-zone="existing-right"  title="Move to existing pane on the right"><i class="fa-solid fa-window-restore"></i></div>
-    <div class="ptmt-compass-zone ptmt-compass-outer ptmt-compass-outer-top"    data-zone="outer-top"    title="Dock at top outer edge of column"><i class="fa-solid fa-angles-up"></i></div>
-    <div class="ptmt-compass-zone ptmt-compass-outer ptmt-compass-outer-bottom" data-zone="outer-bottom" title="Dock at bottom outer edge of column"><i class="fa-solid fa-angles-down"></i></div>
-    <div class="ptmt-compass-zone ptmt-compass-outer ptmt-compass-outer-left"   data-zone="outer-left"   title="Dock at left outer edge of column"><i class="fa-solid fa-angles-left"></i></div>
-    <div class="ptmt-compass-zone ptmt-compass-outer ptmt-compass-outer-right"  data-zone="outer-right"  title="Dock at right outer edge of column"><i class="fa-solid fa-angles-right"></i></div>
+    <div class="ptmt-compass-zone ptmt-compass-existing ptmt-compass-existing-top"    data-zone="existing-top"   title="移至上方現有窗格"><i class="fa-solid fa-window-restore"></i></div>
+    <div class="ptmt-compass-zone ptmt-compass-existing ptmt-compass-existing-bottom" data-zone="existing-bottom" title="移至下方現有窗格"><i class="fa-solid fa-window-restore"></i></div>
+    <div class="ptmt-compass-zone ptmt-compass-existing ptmt-compass-existing-left"   data-zone="existing-left"   title="移至左側現有窗格"><i class="fa-solid fa-window-restore"></i></div>
+    <div class="ptmt-compass-zone ptmt-compass-existing ptmt-compass-existing-right"  data-zone="existing-right"  title="移至右側現有窗格"><i class="fa-solid fa-window-restore"></i></div>
+    <div class="ptmt-compass-zone ptmt-compass-outer ptmt-compass-outer-top"    data-zone="outer-top"    title="停靠於欄位最上方邊緣"><i class="fa-solid fa-angles-up"></i></div>
+    <div class="ptmt-compass-zone ptmt-compass-outer ptmt-compass-outer-bottom" data-zone="outer-bottom" title="停靠於欄位最下方邊緣"><i class="fa-solid fa-angles-down"></i></div>
+    <div class="ptmt-compass-zone ptmt-compass-outer ptmt-compass-outer-left"   data-zone="outer-left"   title="停靠於欄位最左側邊緣"><i class="fa-solid fa-angles-left"></i></div>
+    <div class="ptmt-compass-zone ptmt-compass-outer ptmt-compass-outer-right"  data-zone="outer-right"  title="停靠於欄位最右側邊緣"><i class="fa-solid fa-angles-right"></i></div>
   `;
     document.body.appendChild(compassEl);
     return compassEl;

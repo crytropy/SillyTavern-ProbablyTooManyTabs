@@ -352,7 +352,7 @@ function handleLiveToLiveDrop(manager, targetContainer, newIndex) {
             || info.sourceId === 'ptmt-info-wrapper-content';
         if (isPtmtInternal) {
             if (targetColumnEl && targetColumnEl.classList.contains('ptmt-editor-column-hidden')) {
-                alert('This PTMT panel cannot be moved to a hidden column.');
+                alert('此 PTMT 系統面板無法移動到已隱藏的欄位。');
                 return;
             }
         }
@@ -401,7 +401,7 @@ function handlePendingTabDrop(manager, targetContainer, newIndex) {
     if (!targetColumnName)
         return;
     if (sourceId === 'ptmt-settings-wrapper-content' || sourceId === 'ptmt-info-wrapper-content') {
-        alert('This PTMT panel cannot be moved to pending or hidden lists.');
+        alert('此 PTMT 系統面板無法移動至待載入或隱藏清單。');
         return;
     }
     const identifier = getTabIdentifier({ searchId, searchClass });
@@ -455,11 +455,11 @@ function handleHiddenTabDrop(manager, _targetContainer, newIndex) {
     if (!effectiveSourceId)
         return;
     if (effectiveSourceId === 'ptmt-settings-wrapper-content' || effectiveSourceId === 'ptmt-info-wrapper-content') {
-        alert('This PTMT panel cannot be hidden. It must remain in one of the columns.');
+        alert('此 PTMT 系統面板無法隱藏，必須保留在其中一個欄位中。');
         return;
     }
     if (info.isPending) {
-        alert('Pending tabs cannot be moved to hidden storage.');
+        alert('待載入分頁無法移動至隱藏區。');
         return;
     }
     const layout = manager.appApi.generateLayoutSnapshot();

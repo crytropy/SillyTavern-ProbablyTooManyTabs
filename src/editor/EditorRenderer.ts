@@ -15,9 +15,9 @@ export function renderUnifiedEditor(manager: LayoutManager): void {
 
     const refs = manager.appApi._refs();
     const columns: Array<{ name: ColumnName; title: string; element: HTMLElement | null }> = [
-        { name: 'left', title: 'Left Column', element: refs.leftBody },
-        { name: 'center', title: 'Center Column', element: refs.centerBody },
-        { name: 'right', title: 'Right Column', element: refs.rightBody },
+        { name: 'left', title: '左欄', element: refs.leftBody },
+        { name: 'center', title: '中欄', element: refs.centerBody },
+        { name: 'right', title: '右欄', element: refs.rightBody },
     ];
 
     columns.forEach(col => {
@@ -47,7 +47,7 @@ function renderColumn(manager: LayoutManager, name: ColumnName, title: string, e
     }
 
     const legend = el('legend', { className: 'ptmt-editor-column-legend' });
-    const titleSpan = el('span', {}, title + (isHidden ? ' (Hidden)' : ''));
+    const titleSpan = el('span', {}, title + (isHidden ? '（已隱藏）' : ''));
     if (name === 'left' || name === 'right') {
         const settingKey = name === 'left' ? 'showLeftPane' : 'showRightPane';
         const toggleId = `ptmt-global-${settingKey}`;
@@ -56,17 +56,17 @@ function renderColumn(manager: LayoutManager, name: ColumnName, title: string, e
             id: toggleId,
             className: 'ptmt-editor-column-toggle',
             checked: !isHidden,
-            title: `Show ${title}`,
+            title: `顯示${title}`,
         });
         checkbox.addEventListener('change', (e) => {
             const target = e.target as HTMLInputElement;
             if (!target.checked && element.querySelector('[data-source-id="ptmt-settings-wrapper-content"]')) {
-                alert('Cannot hide this column because it contains the Layout Settings tab. Move the tab to another column first.');
+                alert('無法隱藏此欄位，因為它包含「版面設定」分頁。請先將該分頁移動至其他欄位。');
                 target.checked = true;
                 return;
             }
             container.classList.toggle('ptmt-editor-column-hidden', !target.checked);
-            titleSpan.textContent = title + (target.checked ? '' : ' (Hidden)');
+            titleSpan.textContent = title + (target.checked ? '' : '（已隱藏）');
             manager.settings.update({ [settingKey]: target.checked });
             window.dispatchEvent(new CustomEvent(EVENTS.LAYOUT_CHANGED, { detail: { reason: 'columnVisibilityChanged' } }));
         });
@@ -82,7 +82,7 @@ function renderColumn(manager: LayoutManager, name: ColumnName, title: string, e
     else manager.attachDragListeners(container);
 
     const pendingContainer = el('div', { className: 'ptmt-editor-pending' });
-    const pendingTitle = el('div', { className: 'ptmt-editor-title' }, el('span', { className: 'ptmt-editor-pending-title' }, 'Pending Tabs'));
+    const pendingTitle = el('div', { className: 'ptmt-editor-title' }, el('span', { className: 'ptmt-editor-pending-title' }, '待載入分頁'));
     pendingContainer.appendChild(pendingTitle);
 
     const pendingTree = renderPendingTreeElement(manager, element.querySelector<HTMLElement>(`${SELECTORS.PANE}, ${SELECTORS.SPLIT}`), name);
@@ -102,25 +102,25 @@ function renderTreeElement(manager: LayoutManager, element: HTMLElement | null):
 function renderSplit(manager: LayoutManager, element: HTMLElement): HTMLDivElement {
     const container = el('div', { className: 'ptmt-editor-split' });
     const titleDiv = el('div', { className: 'ptmt-editor-title' });
-    const titleSpan = el('span', {}, 'Split Container');
+    const titleSpan = el('span', {}, '分割容器');
 
     const ORIENTATIONS = ['auto', 'vertical', 'horizontal'] as const;
     const SIZINGS = ['split-reference', 'equal-distribution', 'proportional'] as const;
 
     const EXPANDED_META: Record<string, { icon: string; label: string }> = {
-        auto: { icon: 'fa-expand', label: 'Expanded: Auto' },
-        vertical: { icon: 'fa-arrows-up-down', label: 'Expanded: Vertical' },
-        horizontal: { icon: 'fa-arrows-left-right', label: 'Expanded: Horizontal' },
+        auto: { icon: 'fa-expand', label: '展開方向：自動' },
+        vertical: { icon: 'fa-arrows-up-down', label: '展開方向：垂直' },
+        horizontal: { icon: 'fa-arrows-left-right', label: '展開方向：水平' },
     };
     const COLLAPSED_META: Record<string, { icon: string; label: string }> = {
-        auto: { icon: 'fa-compress', label: 'Collapsed: Auto' },
-        vertical: { icon: 'fa-up-down', label: 'Collapsed: Vertical' },
-        horizontal: { icon: 'fa-left-right', label: 'Collapsed: Horizontal' },
+        auto: { icon: 'fa-compress', label: '摺疊方向：自動' },
+        vertical: { icon: 'fa-up-down', label: '摺疊方向：垂直' },
+        horizontal: { icon: 'fa-left-right', label: '摺疊方向：水平' },
     };
     const SIZING_META: Record<string, { icon: string; label: string }> = {
-        'split-reference': { icon: 'fa-table-columns', label: 'Sizing: Reference (50/50)' },
-        'equal-distribution': { icon: 'fa-grip', label: 'Sizing: Equal' },
-        proportional: { icon: 'fa-sliders', label: 'Sizing: Proportional' },
+        'split-reference': { icon: 'fa-table-columns', label: '尺寸策略：對半分割（50/50）' },
+        'equal-distribution': { icon: 'fa-grip', label: '尺寸策略：平均分配' },
+        proportional: { icon: 'fa-sliders', label: '尺寸策略：按比例分配' },
     };
 
     const iconsContainer = el('div', { className: 'ptmt-editor-pane-icons ptmt-editor-split-actions' });
@@ -139,14 +139,14 @@ function renderSplit(manager: LayoutManager, element: HTMLElement): HTMLDivEleme
         const btn = el('button', {
             type: 'button',
             className: `ptmt-editor-split-btn ${className}`,
-            title: `${(metaMap[initialKey] || Object.values(metaMap)[0]).label} (click to cycle)`,
+            title: `${(metaMap[initialKey] || Object.values(metaMap)[0]).label}（點擊切換）`,
         }, iconEl);
         btn.addEventListener('click', (e) => {
             e.stopPropagation();
             const nextKey = onCycle();
             const meta = metaMap[nextKey] || Object.values(metaMap)[0];
             iconEl.className = `fa-solid ${meta.icon}`;
-            btn.title = `${meta.label} (click to cycle)`;
+            btn.title = `${meta.label}（點擊切換）`;
         });
         return btn;
     };
@@ -201,10 +201,10 @@ function renderPane(manager: LayoutManager, element: HTMLElement): HTMLDivElemen
     const titleDiv = el('div', {
         className: 'ptmt-editor-title ptmt-editor-pane-header',
         draggable: 'true',
-        title: 'Drag pane header to move or split this pane',
+        title: '拖曳窗格標題以移動或分割此窗格',
     });
-    const dragHandle = el('span', { className: 'ptmt-drag-handle ptmt-editor-pane-drag-handle', title: 'Drag pane to move or split' }, '☰');
-    const titleSpan = el('span', {}, 'Pane');
+    const dragHandle = el('span', { className: 'ptmt-drag-handle ptmt-editor-pane-drag-handle', title: '拖曳窗格以移動或分割' }, '☰');
+    const titleSpan = el('span', {}, '窗格');
 
     // Add view settings indicator icons
     const iconsContainer = el('div', { className: 'ptmt-editor-pane-icons' });
@@ -213,31 +213,31 @@ function renderPane(manager: LayoutManager, element: HTMLElement): HTMLDivElemen
     };
 
     // 1. Expanded Orientation
-    if (vs.defaultOrientation === 'vertical') addIcon('fa-arrows-up-down', 'Expanded: Vertical');
-    else if (vs.defaultOrientation === 'horizontal') addIcon('fa-arrows-left-right', 'Expanded: Horizontal');
-    else addIcon('fa-expand', 'Expanded: Auto');
+    if (vs.defaultOrientation === 'vertical') addIcon('fa-arrows-up-down', '展開方向：垂直');
+    else if (vs.defaultOrientation === 'horizontal') addIcon('fa-arrows-left-right', '展開方向：水平');
+    else addIcon('fa-expand', '展開方向：自動');
 
     // 2. Collapsed Orientation
-    if (vs.collapsedOrientation === 'vertical') addIcon('fa-up-down', 'Collapsed: Vertical');
-    else if (vs.collapsedOrientation === 'horizontal') addIcon('fa-left-right', 'Collapsed: Horizontal');
-    else addIcon('fa-compress', 'Collapsed: Auto');
+    if (vs.collapsedOrientation === 'vertical') addIcon('fa-up-down', '摺疊方向：垂直');
+    else if (vs.collapsedOrientation === 'horizontal') addIcon('fa-left-right', '摺疊方向：水平');
+    else addIcon('fa-compress', '摺疊方向：自動');
 
     // 3. Flow
-    if (vs.contentFlow === 'reversed') addIcon('fa-arrow-up-wide-short', 'Flow: Reversed');
-    else addIcon('fa-arrow-down-wide-short', 'Flow: Default');
+    if (vs.contentFlow === 'reversed') addIcon('fa-arrow-up-wide-short', '排列順序：反轉');
+    else addIcon('fa-arrow-down-wide-short', '排列順序：預設');
 
     // 4. Icons Only
-    if (vs.iconOnly) addIcon('fa-icons', 'Icons Only');
+    if (vs.iconOnly) addIcon('fa-icons', '僅顯示圖示');
 
     // 5. Tab Strip Mode
     const tabMode = vs.tabStripMode || 'normal';
-    if (tabMode === 'auto-hide') addIcon('fa-eye-slash', 'Tab Strip: Auto-Hide');
-    else if (tabMode === 'shy') addIcon('fa-ghost', 'Tab Strip: Shy');
-    else addIcon('fa-eye', 'Tab Strip: Normal');
+    if (tabMode === 'auto-hide') addIcon('fa-eye-slash', '分頁列模式：自動隱藏');
+    else if (tabMode === 'shy') addIcon('fa-ghost', '分頁列模式：精簡隱藏');
+    else addIcon('fa-eye', '分頁列模式：標準');
 
     const settingsBtn = el('button', {
         className: SELECTORS.PANE_CONFIG_BTN.substring(1),
-        title: 'Configure this pane (size, flow, etc.)',
+        title: '設定此窗格（尺寸、排列方向等）',
     }, '⚙');
 
     settingsBtn.addEventListener('click', (e) => {
@@ -279,12 +279,12 @@ function renderTab(manager: LayoutManager, tabElement: HTMLElement, _paneElement
     });
 
     const bg = el('div', { className: 'ptmt-tab-bg', style: color ? { backgroundColor: hexToRgba(color) } : {} });
-    const handle = el('span', { className: 'ptmt-drag-handle', title: 'Drag to reorder' }, '☰');
+    const handle = el('span', { className: 'ptmt-drag-handle', title: '拖曳以重新排序' }, '☰');
 
     const iconBtn = el('button', {
         className: SELECTORS.ICON_PICKER_BTN.substring(1),
         type: 'button',
-        title: 'Choose icon',
+        title: '選擇圖示',
     });
 
     const currentIcon = mapping.icon || '';
@@ -298,7 +298,7 @@ function renderTab(manager: LayoutManager, tabElement: HTMLElement, _paneElement
     const titleSpan = el('span', { className: 'ptmt-tab-label' }, tabElement.querySelector('.ptmt-tab-label')?.textContent || '');
     const settingsBtn = el('button', {
         className: SELECTORS.TAB_CONFIG_BTN.substring(1),
-        title: 'Tab Settings (rename, color, etc.)',
+        title: '分頁設定（重新命名、顏色等）',
     }, '⚙');
 
     manager.attachSettingsButtonListener(settingsBtn, sourceId, tabElement, container, false);
@@ -313,12 +313,12 @@ function renderTab(manager: LayoutManager, tabElement: HTMLElement, _paneElement
 
 function renderHiddenColumn(manager: LayoutManager): HTMLFieldSetElement {
     const container = el('fieldset', { className: 'ptmt-editor-column ptmt-hidden-section' });
-    const legend = el('legend', {}, 'Hidden Tabs');
+    const legend = el('legend', {}, '隱藏分頁');
     container.appendChild(legend);
 
     const pane = el('div', { className: 'ptmt-editor-pane ptmt-hidden-pane' });
     const titleDiv = el('div', { className: 'ptmt-editor-title' });
-    titleDiv.appendChild(el('span', {}, 'Storage Pane'));
+    titleDiv.appendChild(el('span', {}, '暫存區'));
     pane.appendChild(titleDiv);
 
     const tabsContainer = el('div', { className: 'ptmt-editor-tabs-container' });
@@ -328,7 +328,7 @@ function renderHiddenColumn(manager: LayoutManager): HTMLFieldSetElement {
     const hiddenTabs = currentLayout.hiddenTabs || [];
 
     if (hiddenTabs.length === 0) {
-        const placeholder = el('div', { className: 'ptmt-editor-tabs-container-placeholder' }, 'Drag tabs here to hide');
+        const placeholder = el('div', { className: 'ptmt-editor-tabs-container-placeholder' }, '將分頁拖曳至此以隱藏');
         tabsContainer.appendChild(placeholder);
     }
 
@@ -361,13 +361,13 @@ function renderHiddenTab(manager: LayoutManager, entry: HiddenTab | string): HTM
         'data-is-collapsed': isCollapsed.toString(),
     });
 
-    const handle = el('span', { className: 'ptmt-drag-handle', title: 'Drag to restore' }, '☰');
+    const handle = el('span', { className: 'ptmt-drag-handle', title: '拖曳以還原' }, '☰');
     const bg = el('div', { className: 'ptmt-tab-bg', style: color ? { backgroundColor: hexToRgba(color) } : {} });
     const iconSpan = createIconElement(icon);
     const titleSpan = el('span', { className: SELECTORS.TAB_LABEL.substring(1) }, title);
     const settingsBtn = el('button', {
         className: SELECTORS.TAB_CONFIG_BTN.substring(1),
-        title: 'Tab Settings (rename, color, etc.)',
+        title: '分頁設定（重新命名、顏色等）',
     }, '⚙');
 
     manager.attachSettingsButtonListener(settingsBtn, sourceId, null, container, true);
@@ -402,7 +402,7 @@ function renderPendingPane(manager: LayoutManager, element: HTMLElement, columnN
     container.dataset.paneId = paneId;
 
     const titleDiv = el('div', { className: 'ptmt-editor-title' });
-    const titleSpan = el('span', {}, 'Pane');
+    const titleSpan = el('span', {}, '窗格');
     titleDiv.append(titleSpan);
     container.appendChild(titleDiv);
 
@@ -454,13 +454,13 @@ function renderPendingTab(manager: LayoutManager, tabInfo: GhostTab): HTMLDivEle
     container.dataset.searchId = tabInfo.searchId || '';
     container.dataset.searchClass = tabInfo.searchClass || '';
 
-    const handle = el('span', { className: 'ptmt-drag-handle', title: 'Drag to reorder or move' }, '☰');
+    const handle = el('span', { className: 'ptmt-drag-handle', title: '拖曳以重新排序或移動' }, '☰');
     const bg = el('div', { className: 'ptmt-tab-bg', style: color ? { backgroundColor: hexToRgba(color) } : {} });
     const iconSpan = createIconElement(icon);
     const titleSpan = el('span', { className: 'ptmt-tab-label' }, title);
     const settingsBtn = el('button', {
         className: SELECTORS.TAB_CONFIG_BTN.substring(1),
-        title: 'Tab Settings (rename, color, etc.)',
+        title: '分頁設定（重新命名、顏色等）',
     }, '⚙');
 
     manager.attachSettingsButtonListener(settingsBtn, sourceId, null, container, true);

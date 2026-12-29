@@ -103,7 +103,7 @@ const tabActions = {
                 if (!e.target?.closest('#advanced_div'))
                     return;
                 if (window.ptmtTabs?.isTabHidden?.('character_popup')) {
-                    alert('Adv. Definitions tab is hidden.');
+                    alert('「進階定義」分頁目前已隱藏。');
                     return;
                 }
                 window.ptmtTabs?.openTab(panel.dataset.panelId);
@@ -142,7 +142,7 @@ const tabActions = {
                 if (!target?.closest('.chat-action-btn') && !target?.closest('#editTagsBtn'))
                     return;
                 if (window.ptmtTabs?.isTabHidden?.('sheld')) {
-                    alert('Main tab is hidden.');
+                    alert('「主聊天室」分頁目前已隱藏。');
                     return;
                 }
                 window.ptmtTabs?.openTab(panel.dataset.panelId);

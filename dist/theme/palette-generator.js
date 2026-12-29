@@ -1,17 +1,17 @@
 import { clampColorChannel, contrastRatio, extractColorsFromImage, hexToRgb, mixRgb, rgba } from '../core/utils.js';
 // Surface tones are ordered chat, panel, UI, input.
 const BASE_PALETTE_PROFILES = {
-    dark: { label: 'Dark', tones: [0.24, 0.28, 0.20, 0.17], surfaceChroma: 0.018, accentChroma: 0.13, inputAlpha: 0.82 },
-    bright: { label: 'Bright', tones: [0.94, 0.91, 0.96, 0.98], surfaceChroma: 0.012, accentChroma: 0.14, inputAlpha: 0.9, textTarget: 'dark' },
-    balanced: { label: 'Balanced', tones: [0.32, 0.36, 0.28, 0.25], surfaceChroma: 0.028, accentChroma: 0.12, inputAlpha: 0.84 },
-    vivid: { label: 'Vivid', tones: [0.23, 0.28, 0.18, 0.15], surfaceChroma: 0.035, accentChroma: 0.20, inputAlpha: 0.8 },
-    soft: { label: 'Soft', tones: [0.29, 0.33, 0.25, 0.22], surfaceChroma: 0.012, accentChroma: 0.07, inputAlpha: 0.84 },
+    dark: { label: '深色', tones: [0.24, 0.28, 0.20, 0.17], surfaceChroma: 0.018, accentChroma: 0.13, inputAlpha: 0.82 },
+    bright: { label: '明亮', tones: [0.94, 0.91, 0.96, 0.98], surfaceChroma: 0.012, accentChroma: 0.14, inputAlpha: 0.9, textTarget: 'dark' },
+    balanced: { label: '均衡', tones: [0.32, 0.36, 0.28, 0.25], surfaceChroma: 0.028, accentChroma: 0.12, inputAlpha: 0.84 },
+    vivid: { label: '鮮明', tones: [0.23, 0.28, 0.18, 0.15], surfaceChroma: 0.035, accentChroma: 0.20, inputAlpha: 0.8 },
+    soft: { label: '柔和', tones: [0.29, 0.33, 0.25, 0.22], surfaceChroma: 0.012, accentChroma: 0.07, inputAlpha: 0.84 },
 };
 export const PALETTE_PROFILES = Object.fromEntries(Object.entries(BASE_PALETTE_PROFILES).flatMap(([key, profile]) => {
     const base = { textTarget: 'light', chatAlpha: 0.5, panelAlpha: 0.3, ...profile };
     return [
-        [key, { ...base, label: `${profile.label} Alpha`, uiAlpha: 0.7 }],
-        [`${key}-normal`, { ...base, label: `${profile.label} Solid`, uiAlpha: 1 }],
+        [key, { ...base, label: `${profile.label}（半透明）`, uiAlpha: 0.7 }],
+        [`${key}-normal`, { ...base, label: `${profile.label}（不透明）`, uiAlpha: 1 }],
     ];
 }));
 // Oklab matrices: https://bottosson.github.io/posts/oklab/#converting-from-linear-srgb-to-oklab

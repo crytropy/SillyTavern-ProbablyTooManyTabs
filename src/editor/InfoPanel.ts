@@ -108,7 +108,7 @@ function parseMd(md: string): string {
 export function createInfoPanel(settings?: SettingsManager): HTMLDivElement {
     const panel = el('div', { className: 'ptmt-info-panel' });
 
-    const tabNav = el('nav', { className: 'ptmt-info-tabnav', 'aria-label': 'Info tabs' });
+    const tabNav = el('nav', { className: 'ptmt-info-tabnav', 'aria-label': '說明分頁' });
     const tabContent = el('div', { className: 'ptmt-info-tabcontent' });
 
     // "Never show again" row — built synchronously so it is never part of the
@@ -121,9 +121,9 @@ export function createInfoPanel(settings?: SettingsManager): HTMLDivElement {
     }
 
     const tabDefs = [
-        { id: 'guide', label: "Beginner's Guide", icon: 'fa-graduation-cap', file: 'GUIDE.md' },
-        { id: 'changelog', label: "What's New", icon: 'fa-fire-flame-curved', file: 'CHANGELOG.md' },
-        { id: 'more', label: 'More', icon: 'fa-layer-group', file: 'MORE.md' },
+        { id: 'guide', label: '新手指南', icon: 'fa-graduation-cap', file: 'GUIDE.md' },
+        { id: 'changelog', label: '更新日誌', icon: 'fa-fire-flame-curved', file: 'CHANGELOG.md' },
+        { id: 'more', label: '更多擴充', icon: 'fa-layer-group', file: 'MORE.md' },
     ];
 
     // Per-tab HTML cache — fetched once, reused on every subsequent visit
@@ -140,7 +140,7 @@ export function createInfoPanel(settings?: SettingsManager): HTMLDivElement {
         tabContent.innerHTML = '';
         const loading = el('div', { className: 'ptmt-info-loading' },
             el('i', { className: 'fa-solid fa-circle-notch fa-spin ptmt-info-loading-icon' }),
-            el('span', {}, ' Loading…'),
+            el('span', {}, ' 載入中…'),
         );
         tabContent.appendChild(loading);
 
@@ -152,7 +152,7 @@ export function createInfoPanel(settings?: SettingsManager): HTMLDivElement {
                 cache[id] = parseMd(await res.text());
             } catch (err) {
                 console.warn(`[PTMT InfoPanel] Failed to load ${tabDef.file}:`, err);
-                cache[id] = '<p class="ptmt-md-p ptmt-info-error">Could not load content. Check the browser console for details.</p>';
+                cache[id] = '<p class="ptmt-md-p ptmt-info-error">無法載入內容，請開啟瀏覽器主控台查看詳細資訊。</p>';
             }
         }
 
@@ -230,7 +230,7 @@ function createNeverShowRow(settings: SettingsManager): HTMLDivElement {
 
     row.append(
         cb,
-        el('label', { for: cbId }, "Don't show What's New automatically after updates"),
+        el('label', { for: cbId }, '更新後不要自動顯示「更新日誌」'),
     );
     return row;
 }
@@ -251,7 +251,7 @@ function createChangelogSupportLinks(): HTMLDivElement {
         target: '_blank',
         rel: 'noopener noreferrer',
         className: 'ptmt-support-link',
-    }, el('i', { className: 'fa-solid fa-piggy-bank' }), ' Support my projects (PayPal)');
+    }, el('i', { className: 'fa-solid fa-piggy-bank' }), ' 贊助原作者（PayPal）');
     const githubLink = el('a', {
         href: 'https://github.com/IceFog72/SillyTavern-ProbablyTooManyTabs',
         target: '_blank',

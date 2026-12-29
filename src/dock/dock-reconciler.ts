@@ -791,7 +791,7 @@ export class PTMTDockController {
             const menuBtn = el('button', {
                 type: 'button',
                 className: 'ptmt-tabstrip-action-btn ptmt-tabstrip-menu-btn',
-                title: 'All Tabs in Pane',
+                title: '此窗格中的所有分頁',
             }, el('i', { className: 'fa-solid fa-chevron-down' }));
             menuBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
@@ -802,7 +802,7 @@ export class PTMTDockController {
             const maxBtn = el('button', {
                 type: 'button',
                 className: 'ptmt-tabstrip-action-btn ptmt-pane-maximize-btn',
-                title: 'Maximize / Restore (Esc)',
+                title: '最大化／還原（Esc）',
             }, el('i', { className: 'fa-solid fa-expand' }));
             maxBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
@@ -813,7 +813,7 @@ export class PTMTDockController {
             const undockHandle = el('button', {
                 type: 'button',
                 className: 'ptmt-tabstrip-action-btn ptmt-pane-undock-handle',
-                title: 'Drag to undock pane into a floating window',
+                title: '拖曳以將窗格分離為浮動視窗',
             }, el('i', { className: 'fa-solid fa-ellipsis-vertical' }));
             this.#bindPaneUndockHandle(undockHandle, paneEl);
 
@@ -1599,7 +1599,7 @@ export class PTMTDockController {
             const pid = tabEl.dataset.for || '';
             const panel = pid ? getPanelById(pid) : null;
             const sourceId = panel?.dataset.sourceId;
-            const label = tabEl.querySelector('.ptmt-tab-label')?.textContent || pid || 'Tab';
+            const label = tabEl.querySelector('.ptmt-tab-label')?.textContent || pid || '分頁';
             const isActive = tabEl.classList.contains('active');
             const isCollapsed = tabEl.classList.contains('collapsed');
 

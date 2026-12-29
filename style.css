@@ -5259,7 +5259,7 @@ body.ptmt-drag-active .ptmt-pane:not(:has(.ptmt-tab)) .ptmt-panelContainer {
 }
 
 body.ptmt-drag-active .ptmt-pane:not(:has(.ptmt-tab)) .ptmt-panelContainer::after {
-  content: "Drop here to dock";
+  content: "放開以停靠至此";
   position: absolute;
   inset: 0;
   display: flex;

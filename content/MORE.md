@@ -1,115 +1,115 @@
-# More Extensions by IceFog72
+# IceFog72 的更多擴充功能
 
-Install any of these from the SillyTavern Extension Manager (third-party tab).
+以下擴充功能皆可透過 SillyTavern 的「擴充功能管理員（第三方分頁）」安裝。
 
 ---
 
 ## SillyTavern-Inline-Assistant
 
-Brings inline autocomplete suggestions, real-time translation preview, and visual input history navigation directly into your SillyTavern message editor.
+為 SillyTavern 訊息編輯器帶來行內自動補全建議、即時翻譯預覽與視覺化輸入歷史導覽。
 
-**Tags:** AI · Autocomplete · Translation · UI · QoL
+**標籤：** AI · 自動補全 · 翻譯 · 介面 · 便利工具
 
-[→ View on GitHub](https://github.com/IceFog72/SillyTavern-Inline-Assistant)
+[→ 前往 GitHub 查看](https://github.com/IceFog72/SillyTavern-Inline-Assistant)
 
 ---
 
 ## SillyTavern-MoreReasoning
 
-Advanced reasoning controls for AI models that support extended thinking. Configure reasoning budgets, toggle thinking per-request, and inspect the model's reasoning process in a dedicated panel.
+專為支援延伸思考的 AI 模型打造的進階推理控制工具，可設定推理預算、逐次開關思考模式，並在專屬面板中檢視模型的推理過程。
 
-**Tags:** AI · Reasoning · LLM
+**標籤：** AI · 推理 · LLM
 
-[→ View on GitHub](https://github.com/IceFog72/SillyTavern-MoreReasoning)
+[→ 前往 GitHub 查看](https://github.com/IceFog72/SillyTavern-MoreReasoning)
 
 ---
 
 ## SillyTavern-CustomParameters
 
-Adds a dedicated interface for managing custom generation parameters in SillyTavern.
+提供專用介面，讓您在 SillyTavern 內輕鬆管理自訂生成參數。
 
-**Tags:** Generation · Parameters · QoL
+**標籤：** 生成 · 參數 · 便利工具
 
-[→ View on GitHub](https://github.com/IceFog72/SillyTavern-CustomParameters)
+[→ 前往 GitHub 查看](https://github.com/IceFog72/SillyTavern-CustomParameters)
 
 ---
 
 ## SillyTavern-EveryTextLineEditor
 
-Edit text line-by-line in a focused panel for faster cleanup and targeted revisions.
+在專注面板中逐行編輯文字，大幅提升修稿與重點微調的效率。
 
-**Tags:** Editing · Text · QoL
+**標籤：** 編輯 · 文字 · 便利工具
 
-[→ View on GitHub](https://github.com/IceFog72/SillyTavern-EveryTextLineEditor)
+[→ 前往 GitHub 查看](https://github.com/IceFog72/SillyTavern-EveryTextLineEditor)
 
 ---
 
 ## SillyTavern-CardGalleryViewer
 
-Persistent card-aware gallery viewer for character and group media, with upload, delete, sorting, and folder override controls.
+可識別角色卡與群組的持久化媒體圖庫檢視器，支援上傳、刪除、排序與自訂資料夾覆蓋。
 
-**Tags:** Gallery · Images · Video · Media
+**標籤：** 圖庫 · 圖片 · 影片 · 媒體
 
-[→ View on GitHub](https://github.com/IceFog72/SillyTavern-CardGalleryViewer)
+[→ 前往 GitHub 查看](https://github.com/IceFog72/SillyTavern-CardGalleryViewer)
 
 ---
 
 ## SillyTavern-PocketTTS-WebSocket
 
-SillyTavern extension for [pocket-tts-openapi](https://github.com/IceFog72/pocket-tts-openapi). Streams TTS audio sentence-by-sentence so playback starts during generation. Features a full player bar with seek, volume, speed, highlight, and playlist controls. Supports voice cloning via `.wav` files served from the backend. Requires pocket-tts-openapi
+搭配 [pocket-tts-openapi](https://github.com/IceFog72/pocket-tts-openapi) 使用的 SillyTavern 擴充，支援逐句串流語音播放（生成中即可開始播放），內建完整播放控制列（進度條、音量、語速、高亮與播放清單）並支援透過後端 `.wav` 進行聲音複製。
 
-**Tags:** TTS · Audio · Voice · Streaming
+**標籤：** TTS · 音訊 · 語音 · 串流
 
-[→ View on GitHub](https://github.com/IceFog72/SillyTavern-PocketTTS-WebSocket)
+[→ 前往 GitHub 查看](https://github.com/IceFog72/SillyTavern-PocketTTS-WebSocket)
 
 ---
 
 ## pocket-tts-openapi
 
-Fast, local, OpenAI-compatible TTS server with voice cloning support powered by Kyutai's Pocket TTS.
+基於 Kyutai Pocket TTS 打造的快速本機 OpenAI 相容 TTS 伺服器，支援聲音複製功能。
 
-**Tags:** TTS · Server · Local · Voice Cloning
+**標籤：** TTS · 伺服器 · 本機 · 聲音複製
 
-[→ View on GitHub](https://github.com/IceFog72/pocket-tts-openapi)
+[→ 前往 GitHub 查看](https://github.com/IceFog72/pocket-tts-openapi)
 
 ---
 
 ## SillyTavern-SimpleQRBarToggle
 
-Adds a toggle button to show or hide the Quick Replies bar. Minimal and focused — one button, one job. 
+新增單一按鈕快速顯示或隱藏「快速回覆（Quick Replies）」列，極簡專注。
 
-**Tags:** UI · Quick Replies · QoL
+**標籤：** 介面 · 快速回覆 · 便利工具
 
-[→ View on GitHub](https://github.com/IceFog72/SillyTavern-SimpleQRBarToggle)
+[→ 前往 GitHub 查看](https://github.com/IceFog72/SillyTavern-SimpleQRBarToggle)
 
 ---
 
 ## SillyTavern-CustomThemeStyleInputs
 
-Adds a UI panel for managing custom CSS properties (variables) directly from within SillyTavern. Edit theme CSS variables with live inputs instead of hand-editing CSS files.
+提供直接在 SillyTavern 內管理自訂 CSS 變數的介面面板，透過即時輸入控制項即可調整主題樣式，無需手寫 CSS。
 
-**Tags:** UI · Themes · CSS · Customization
+**標籤：** 介面 · 主題 · CSS · 自訂
 
-[→ View on GitHub](https://github.com/IceFog72/SillyTavern-CustomThemeStyleInputs)
+[→ 前往 GitHub 查看](https://github.com/IceFog72/SillyTavern-CustomThemeStyleInputs)
 
 ---
 
 ## SillyTavern-LanguageTool
 
-[→ View on GitHub](https://github.com/IceFog72/SillyTavern-LanguageTool)
+[→ 前往 GitHub 查看](https://github.com/IceFog72/SillyTavern-LanguageTool)
 
 ---
 
 ## SillyTavern-CodexPet
 
-[→ View on GitHub](https://github.com/IceFog72/SillyTavern-CodexPet)
+[→ 前往 GitHub 查看](https://github.com/IceFog72/SillyTavern-CodexPet)
 
 ---
 
-# Support Development
+# 贊助開發
 
-If PTMT helps your workflow, consider supporting further development:
+如果 PTMT 對您的使用流程有所幫助，歡迎支持原作者的開發工作：
 
 - [💬 Discord — IceFog's AI Brew Bar](https://discord.gg/2tJcWeMjFQ)
-- [💸 Support my projects — PayPal](https://www.paypal.com/ncp/payment/ABWFG6Y3SRGE6)
+- [💸 贊助原作者 — PayPal](https://www.paypal.com/ncp/payment/ABWFG6Y3SRGE6)
 - [🐙 GitHub](https://github.com/IceFog72)

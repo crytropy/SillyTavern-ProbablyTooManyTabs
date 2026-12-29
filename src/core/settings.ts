@@ -90,46 +90,46 @@ export class SettingsManager {
         lastSeenVersion: null,
 
         panelMappings: [
-            { id: 'left-nav-panel', title: 'API Sliders', icon: 'fa-compass' },
-            { id: 'right-nav-panel', title: 'Characters', icon: 'fa-magnifying-glass' },
-            { id: 'expression-wrapper', title: 'Expression', icon: 'fa-face-smile' },
-            { id: 'expression-plus-wrapper', title: 'Expression Plus', icon: 'fa-face-meh' },
-            { id: 'expressions_plus_carousel_body', title: 'Expression Plus Carousel', icon: 'fa-rectangle-list' },
-            { id: 'AdvancedFormatting', title: 'Adv. Formatting', icon: 'fa-wand-magic-sparkles' },
-            { id: 'rm_api_block', title: 'API Connections', icon: 'fa-plug' },
-            { id: 'Backgrounds', title: 'Backgrounds', icon: 'fa-image' },
-            { id: 'rm_extensions_block', title: 'Extensions', icon: 'fa-puzzle-piece' },
-            { id: 'stqrd--drawer-v2', title: 'Quick Replies', icon: 'fa-bolt' },
-            { id: 'WorldInfo', title: 'World Info', icon: 'fa-globe' },
-            { id: 'notebookPanel', title: 'Notebook', icon: 'fa-book' },
-            { id: 'gallery', title: 'Gallery', icon: 'fa-images' },
-            { id: 'zoomed_avatar', title: 'Avatar', icon: 'fa-user' },
-            { id: 'galleryImageDraggable', title: 'Gallery Img', icon: 'fa-folder' },
-            { id: 'character_popup', title: 'Adv. Definitions', icon: 'fa-user-gear' },
-            { id: 'user-settings-block', title: 'User Settings', icon: 'fa-gear' },
-            { id: 'floatingPrompt', title: 'Author\'s Note', icon: 'fa-note-sticky' },
-            { id: 'PersonaManagement', title: 'Persona Management', icon: 'fa-id-card' },
-            { id: 'objectiveExtensionPopout', title: 'Objective', icon: 'fa-bullseye' },
-            { id: 'cfgConfig', title: 'Chat CFG', icon: 'fa-scale-balanced' },
-            { id: 'logprobsViewer', title: 'Token Probabilities', icon: 'fa-chart-column' },
-            { id: 'dupeFinderPanel', title: 'Similar Characters', icon: 'fa-users-viewfinder' },
-            { id: 'summaryExtensionPopout', title: 'Summarize', icon: 'fa-list-check' },
-            { id: 'extensionSideBar', title: 'History', icon: 'fa-clock-rotate-left' },
-            { id: 'table_drawer_content', title: 'Memory', icon: 'fa-brain' },
+            { id: 'left-nav-panel', title: 'AI 回應參數', icon: 'fa-compass' },
+            { id: 'right-nav-panel', title: '角色列表', icon: 'fa-magnifying-glass' },
+            { id: 'expression-wrapper', title: '角色表情', icon: 'fa-face-smile' },
+            { id: 'expression-plus-wrapper', title: '進階表情', icon: 'fa-face-meh' },
+            { id: 'expressions_plus_carousel_body', title: '進階表情輪播', icon: 'fa-rectangle-list' },
+            { id: 'AdvancedFormatting', title: '進階格式化', icon: 'fa-wand-magic-sparkles' },
+            { id: 'rm_api_block', title: 'API 連線', icon: 'fa-plug' },
+            { id: 'Backgrounds', title: '背景圖片', icon: 'fa-image' },
+            { id: 'rm_extensions_block', title: '擴充功能', icon: 'fa-puzzle-piece' },
+            { id: 'stqrd--drawer-v2', title: '快速回覆', icon: 'fa-bolt' },
+            { id: 'WorldInfo', title: '世界書', icon: 'fa-globe' },
+            { id: 'notebookPanel', title: '筆記本', icon: 'fa-book' },
+            { id: 'gallery', title: '圖庫', icon: 'fa-images' },
+            { id: 'zoomed_avatar', title: '頭像預覽', icon: 'fa-user' },
+            { id: 'galleryImageDraggable', title: '圖庫圖片', icon: 'fa-folder' },
+            { id: 'character_popup', title: '進階定義', icon: 'fa-user-gear' },
+            { id: 'user-settings-block', title: '使用者設定', icon: 'fa-gear' },
+            { id: 'floatingPrompt', title: '作者註記', icon: 'fa-note-sticky' },
+            { id: 'PersonaManagement', title: '人設管理', icon: 'fa-id-card' },
+            { id: 'objectiveExtensionPopout', title: '目標追蹤', icon: 'fa-bullseye' },
+            { id: 'cfgConfig', title: '聊天 CFG', icon: 'fa-scale-balanced' },
+            { id: 'logprobsViewer', title: 'Token 機率', icon: 'fa-chart-column' },
+            { id: 'dupeFinderPanel', title: '相似角色', icon: 'fa-users-viewfinder' },
+            { id: 'summaryExtensionPopout', title: '對話摘要', icon: 'fa-list-check' },
+            { id: 'extensionSideBar', title: '歷史紀錄', icon: 'fa-clock-rotate-left' },
+            { id: 'table_drawer_content', title: '記憶增強', icon: 'fa-brain' },
             { id: 'moonlit_echoes_popout', title: 'Moonlit Echoes', icon: 'fa-palette' },
-            { id: 'groupMemberListPopout', title: 'Group Member List', icon: 'fa-list' },
-            { id: 'ctsi-drawerPopout', title: 'CustomInputs', icon: 'fa-keyboard' },
-            { id: 'qr--popout', title: 'QR Popout', icon: 'fa-qrcode' },
-            { id: 'injectManagerSideBar', title: 'Inject Manager', icon: 'fa-file-shield' },
-            { id: 'ptmt-settings-wrapper-content', title: 'Layout Settings', icon: 'fa-screwdriver-wrench' },
-            { id: 'ptmt-info-wrapper-content', title: 'Info & Guide', icon: 'fa-circle-info' },
-            { id: 'sheld', title: 'Main', icon: 'fa-house' },
-            { id: 'charlib-embedded-container', title: 'CharLib', icon: 'fa-book-open' },
-            { id: 'trackerInterface', title: 'Tracker', icon: 'fa-chart-simple' },
-            { id: 'vv--root', title: 'Variables', icon: 'fa-code' },
-            { id: 'etle--panel', title: 'Text Line Editor', icon: 'fa-pen-to-square' },
-            { id: 'cardGalleryViewer', title: 'Card Gallery', icon: 'fa-images' },
-            { id: 'rpg-companion-panel', title: 'RPG Companion', icon: 'fa-dice-d20' },
+            { id: 'groupMemberListPopout', title: '群組成員', icon: 'fa-list' },
+            { id: 'ctsi-drawerPopout', title: '自訂輸入項', icon: 'fa-keyboard' },
+            { id: 'qr--popout', title: '快速回覆視窗', icon: 'fa-qrcode' },
+            { id: 'injectManagerSideBar', title: '注入管理', icon: 'fa-file-shield' },
+            { id: 'ptmt-settings-wrapper-content', title: '版面設定', icon: 'fa-screwdriver-wrench' },
+            { id: 'ptmt-info-wrapper-content', title: '說明與指南', icon: 'fa-circle-info' },
+            { id: 'sheld', title: '主聊天室', icon: 'fa-house' },
+            { id: 'charlib-embedded-container', title: '角色庫', icon: 'fa-book-open' },
+            { id: 'trackerInterface', title: '狀態追蹤', icon: 'fa-chart-simple' },
+            { id: 'vv--root', title: '變數檢視', icon: 'fa-code' },
+            { id: 'etle--panel', title: '逐行文字編輯', icon: 'fa-pen-to-square' },
+            { id: 'cardGalleryViewer', title: '角色卡圖庫', icon: 'fa-images' },
+            { id: 'rpg-companion-panel', title: 'RPG 夥伴', icon: 'fa-dice-d20' },
         ],
 
         presets: [],
@@ -330,7 +330,7 @@ export class SettingsManager {
 
     static themes: Record<string, ThemeConfig> = {
         sharp: {
-            name: 'Sharp',
+            name: '俐落（Sharp）',
             description: '',
             variables: {
                 '--ptmt-radius': '0px',
@@ -354,7 +354,7 @@ export class SettingsManager {
             },
         },
         rounded_smooth: {
-            name: 'Smooth',
+            name: '圓潤（Smooth）',
             description: '',
             variables: {
                 '--ptmt-radius': '12px',
@@ -378,7 +378,7 @@ export class SettingsManager {
             },
         },
         minimal: {
-            name: 'Minimal',
+            name: '極簡（Minimal）',
             description: '',
             variables: {
                 '--ptmt-radius': '4px',
@@ -402,7 +402,7 @@ export class SettingsManager {
             },
         },
         compact_ide: {
-            name: 'Compact IDE',
+            name: '緊湊 IDE（Compact IDE）',
             description: '',
             variables: {
                 '--ptmt-radius': '0px',
@@ -559,16 +559,62 @@ export class SettingsManager {
             if (!mergedMappings.some(m => m.id === defM.id)) mergedMappings.push(defM);
         });
 
+        const legacyEnglishTitles: Record<string, string[]> = {
+            'left-nav-panel': ['Navigation', 'API Sliders'],
+            'right-nav-panel': ['Inspector', 'Characters'],
+            'expression-wrapper': ['Expression'],
+            'expression-plus-wrapper': ['Expression Plus'],
+            expressions_plus_carousel_body: ['Expression Plus Carousel'],
+            AdvancedFormatting: ['Adv. Formatting'],
+            rm_api_block: ['API Connections'],
+            Backgrounds: ['Backgrounds'],
+            rm_extensions_block: ['Extensions'],
+            'stqrd--drawer-v2': ['Quick Replies'],
+            WorldInfo: ['World Info'],
+            notebookPanel: ['Notebook'],
+            gallery: ['Gallery'],
+            zoomed_avatar: ['Avatar'],
+            galleryImageDraggable: ['Avatar', 'Gallery Img'],
+            character_popup: ['Adv. Definitions'],
+            'user-settings-block': ['User Settings'],
+            floatingPrompt: ['Author\'s Note'],
+            PersonaManagement: ['Persona Management'],
+            objectiveExtensionPopout: ['Objective'],
+            cfgConfig: ['Chat CFG'],
+            logprobsViewer: ['Token Probabilities'],
+            dupeFinderPanel: ['Similar Characters'],
+            summaryExtensionPopout: ['Summarize'],
+            extensionSideBar: ['History'],
+            table_drawer_content: ['Memory'],
+            groupMemberListPopout: ['Group Member List'],
+            ctsi_drawerPopout: ['CustomInputs'],
+            'ctsi-drawerPopout': ['CustomInputs'],
+            'qr--popout': ['QR Popout'],
+            injectManagerSideBar: ['Inject Manager'],
+            'ptmt-settings-wrapper-content': ['Layout Settings'],
+            'ptmt-info-wrapper-content': ['Info & Guide'],
+            sheld: ['Main'],
+            'charlib-embedded-container': ['CharLib'],
+            trackerInterface: ['Tracker'],
+            'vv--root': ['Variables'],
+            'etle--panel': ['Text Line Editor'],
+            cardGalleryViewer: ['Card Gallery'],
+            'rpg-companion-panel': ['RPG Companion'],
+        };
+        const defaultTitleById = new Map(defaultMappings.map(m => [m.id, m.title]));
+
         mergedMappings.forEach(mapping => {
             if (mapping.id === 'left-nav-panel') {
-                if (mapping.title === 'Navigation') mapping.title = 'API Sliders';
                 if (!mapping.icon || mapping.icon === 'fa-sliders') mapping.icon = 'fa-compass';
             }
             if (mapping.id === 'right-nav-panel') {
-                if (mapping.title === 'Inspector') mapping.title = 'Characters';
                 if (!mapping.icon || mapping.icon === 'fa-search') mapping.icon = 'fa-magnifying-glass';
             }
-            if (mapping.id === 'galleryImageDraggable' && mapping.title === 'Avatar') mapping.title = 'Gallery Img';
+            const legacyTitles = legacyEnglishTitles[mapping.id];
+            const localizedDefault = defaultTitleById.get(mapping.id);
+            if (legacyTitles && localizedDefault && legacyTitles.includes(mapping.title)) {
+                mapping.title = localizedDefault;
+            }
         });
 
         extension_settings.PTMT = {

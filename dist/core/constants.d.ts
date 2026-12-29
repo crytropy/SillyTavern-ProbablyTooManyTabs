@@ -74,7 +74,7 @@ export declare const LAYOUT: {
     readonly RESIZER_WIDTH: 6;
 };
 export declare const MESSAGES: {
-    readonly RESET_CONFIRMATION: "Are you sure you want to reset ALL SETTINGS to factory default? This will reload the page.";
+    readonly RESET_CONFIRMATION: "確定要將所有設定重設為預設值嗎？頁面將會重新整理。";
     readonly LAYOUT_SAVED: (mode: string) => string;
     readonly LAYOUT_NOT_FOUND: (mode: string) => string;
 };

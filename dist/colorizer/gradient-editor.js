@@ -159,12 +159,12 @@ export class GradientEditor {
             this._trackEl = el('div', {
                 className: 'ptmt-ge-preview-bar',
                 role: 'group',
-                'aria-label': 'Gradient scale. Press Enter to add a stop.',
+                'aria-label': '漸層色條，按 Enter 可新增色標。',
                 tabindex: '0',
-                title: 'Click to add a color stop',
+                title: '點擊以新增顏色色標',
             });
             this._thumbLayerEl = el('div', { className: 'ptmt-ge-thumb-track' });
-            this._emptyEl = el('div', { className: 'ptmt-ge-empty' }, 'No gradient stops');
+            this._emptyEl = el('div', { className: 'ptmt-ge-empty' }, '尚無漸層色標');
             this._trackEl.append(this._emptyEl, this._thumbLayerEl);
             this._trackEl.addEventListener('pointerdown', (event) => this._handleTrackPointerDown(event));
             this._trackEl.addEventListener('keydown', (event) => this._handleTrackKeyDown(event));
@@ -206,8 +206,8 @@ export class GradientEditor {
                 step: '1',
                 value: String(this._angle),
                 className: 'ptmt-ge-angle-slider',
-                title: 'Gradient angle',
-                'aria-label': 'Gradient angle',
+                title: '漸層角度',
+                'aria-label': '漸層角度',
             });
             this._angleInput.addEventListener('input', () => {
                 if (!this._angleInput)
@@ -219,14 +219,14 @@ export class GradientEditor {
                 this._updatePreview();
                 this._emitChange();
             });
-            controls.append(el('span', { className: 'ptmt-ge-angle-label' }, 'Angle'), this._angleInput, this._angleValue);
+            controls.append(el('span', { className: 'ptmt-ge-angle-label' }, '角度'), this._angleInput, this._angleValue);
         }
         if (this._showReset) {
             const resetButton = el('button', {
                 type: 'button',
                 className: 'ptmt-ge-reset-btn',
-                title: 'Reset gradient',
-                textContent: 'Reset gradient',
+                title: '重設漸層',
+                textContent: '重設漸層',
             });
             resetButton.addEventListener('click', () => this._onReset());
             controls.appendChild(resetButton);
@@ -248,10 +248,10 @@ export class GradientEditor {
             const swatch = el('button', {
                 type: 'button',
                 className: `ptmt-ge-swatch${isActive ? ' active' : ''}`,
-                title: isActive ? 'Remove this color from the gradient' : 'Add this color to the gradient',
+                title: isActive ? '從漸層中移除此顏色' : '將此顏色加入漸層',
                 style: `background-color: ${color};`,
                 dataset: { color },
-                'aria-label': `${isActive ? 'Remove' : 'Add'} palette color ${color}`,
+                'aria-label': `${isActive ? '移除' : '加入'}色票顏色 ${color}`,
             });
             swatch.addEventListener('click', () => this._togglePaletteColor(color));
             this._paletteEl.appendChild(swatch);
@@ -261,8 +261,8 @@ export class GradientEditor {
             'popup-position': 'left',
             'button-width': '28px',
             'button-height': '28px',
-            title: 'Choose a custom gradient color',
-            'aria-label': 'Custom gradient color',
+            title: '選擇自訂漸層顏色',
+            'aria-label': '自訂漸層顏色',
         });
         this._customPicker.setAttribute('color', this._customColor);
         this._customPicker.addEventListener('change', (event) => {
@@ -275,7 +275,7 @@ export class GradientEditor {
         const addColorButton = el('button', {
             type: 'button',
             className: 'ptmt-ge-add-btn',
-            title: 'Add selected custom color',
+            title: '加入所選的自訂顏色',
             textContent: '+',
         });
         addColorButton.addEventListener('click', () => this._pickCustomColor());
@@ -284,15 +284,15 @@ export class GradientEditor {
     _buildSelectionControls() {
         this._selectionEl = el('div', { className: 'ptmt-ge-selection' });
         const colorLabel = el('label', { className: 'ptmt-ge-field' });
-        colorLabel.appendChild(el('span', {}, 'Stop color'));
+        colorLabel.appendChild(el('span', {}, '色標顏色'));
         const colorControls = el('div', { className: 'ptmt-ge-color-controls' });
         this._stopPicker = el('toolcool-color-picker', {
             'popup-position': 'left', 'button-width': '32px', 'button-height': '32px',
-            'aria-label': 'Selected stop color',
+            'aria-label': '所選色標顏色',
         });
         this._stopColorInput = el('input', {
             type: 'text', className: 'ptmt-ge-color-input', spellcheck: 'false',
-            'aria-label': 'Selected stop hex color', placeholder: '#rrggbb or #rrggbbaa',
+            'aria-label': '所選色標 HEX 顏色', placeholder: '#rrggbb 或 #rrggbbaa',
         });
         this._stopPicker.addEventListener('change', (event) => {
             if (this._syncingSelection)
@@ -304,7 +304,7 @@ export class GradientEditor {
             if (!this._stopColorInput)
                 return;
             if (!isHexColor(this._stopColorInput.value)) {
-                this._stopColorInput.setCustomValidity('Use #rrggbb or #rrggbbaa.');
+                this._stopColorInput.setCustomValidity('請使用 #rrggbb 或 #rrggbbaa 格式。');
                 this._stopColorInput.reportValidity();
                 return;
             }
@@ -315,10 +315,10 @@ export class GradientEditor {
         colorControls.append(this._stopPicker, this._stopColorInput);
         colorLabel.appendChild(colorControls);
         const positionLabel = el('label', { className: 'ptmt-ge-field' });
-        positionLabel.appendChild(el('span', {}, 'Position %'));
+        positionLabel.appendChild(el('span', {}, '位置 %'));
         this._stopPositionInput = el('input', {
             type: 'number', min: '0', max: '100', step: '0.1',
-            className: 'ptmt-ge-position-input', 'aria-label': 'Selected stop position in percent',
+            className: 'ptmt-ge-position-input', 'aria-label': '所選色標位置（百分比）',
         });
         this._stopPositionInput.addEventListener('change', () => {
             const stop = this._selectedStop();
@@ -336,8 +336,8 @@ export class GradientEditor {
         });
         positionLabel.appendChild(this._stopPositionInput);
         this._removeButton = el('button', {
-            type: 'button', className: 'ptmt-ge-remove-btn', textContent: 'Remove',
-            title: 'Remove selected stop',
+            type: 'button', className: 'ptmt-ge-remove-btn', textContent: '移除',
+            title: '移除所選色標',
         });
         this._removeButton.addEventListener('click', () => {
             if (this._selectedStopId)
@@ -411,10 +411,10 @@ export class GradientEditor {
                 type: 'button', role: 'slider',
                 className: `ptmt-ge-thumb${stop.id === this._selectedStopId ? ' selected' : ''}`,
                 style: `left: ${this._positionToDisplay(stop.position) * 100}%;`,
-                title: `${stop.color} at ${Math.round(stop.position * 100)}% — select to edit`,
-                'aria-label': 'Gradient color stop', 'aria-valuemin': '0', 'aria-valuemax': '100',
+                title: `${stop.color} 位於 ${Math.round(stop.position * 100)}% — 點選以編輯`,
+                'aria-label': '漸層顏色色標', 'aria-valuemin': '0', 'aria-valuemax': '100',
                 'aria-valuenow': String(stop.position * 100),
-                'aria-valuetext': `${stop.color} at ${Math.round(stop.position * 100)}%`,
+                'aria-valuetext': `${stop.color} 位於 ${Math.round(stop.position * 100)}%`,
                 dataset: { stopId: stop.id },
             });
             thumb.append(el('span', { className: 'ptmt-ge-thumb-dot', style: `background-color: ${stop.color};` }), el('span', { className: 'ptmt-ge-thumb-pos' }, `${Math.round(stop.position * 100)}%`));
@@ -544,7 +544,7 @@ export class GradientEditor {
             const label = thumb.querySelector('.ptmt-ge-thumb-pos');
             if (label)
                 label.textContent = `${Math.round(stop.position * 100)}%`;
-            thumb.title = `Stop at ${Math.round(stop.position * 100)}%`;
+            thumb.title = `色標位於 ${Math.round(stop.position * 100)}%`;
         }
         this._updatePreview();
         this._syncSelection();

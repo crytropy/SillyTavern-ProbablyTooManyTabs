@@ -160,7 +160,7 @@ function createApi(state) {
         if (!pid || !sourceId)
             return false;
         if (sourceId === 'ptmt-settings-wrapper-content' || sourceId === 'ptmt-info-wrapper-content') {
-            alert('This PTMT panel cannot be hidden. It must remain in one of the columns.');
+            alert('此 PTMT 系統面板無法隱藏，必須保留在其中一個欄位中。');
             return false;
         }
         const tab = getTabById(pid);
@@ -207,7 +207,7 @@ function createApi(state) {
             const isMobile = settings.get('isMobile');
             const key = isMobile ? 'savedLayoutMobile' : 'savedLayoutDesktop';
             settings.update({ [key]: layout });
-            window.toastr?.success(MESSAGES.LAYOUT_SAVED(isMobile ? 'Mobile' : 'Desktop'), 'Layout Saved');
+            window.toastr?.success(MESSAGES.LAYOUT_SAVED(isMobile ? '行動版' : '桌面版'), '已儲存版面');
         },
         loadLayout: () => {
             const isMobile = settings.get('isMobile');
@@ -216,7 +216,7 @@ function createApi(state) {
             if (layout)
                 applyLayoutSnapshot(layout, api, settings);
             else
-                window.toastr?.error(MESSAGES.LAYOUT_NOT_FOUND(isMobile ? 'mobile' : 'desktop'), 'Layout Not Found');
+                window.toastr?.error(MESSAGES.LAYOUT_NOT_FOUND(isMobile ? '行動版' : '桌面版'), '找不到版面');
         },
         resetLayout: async () => {
             if (confirm(MESSAGES.RESET_CONFIRMATION)) {
@@ -233,7 +233,7 @@ function createApi(state) {
             const existingPresetIndex = presets.findIndex(p => p.name === name);
             if (existingPresetIndex !== -1) {
                 presets[existingPresetIndex].layout = layout;
-                window.toastr?.success(`Preset '${name}' has been updated.`, 'Preset Updated');
+                window.toastr?.success(`已更新預設版面「${name}」。`, '預設版面已更新');
             }
             else {
                 presets.push({ id: Date.now().toString(), name, layout });

@@ -89,7 +89,7 @@ function createUi() {
     root = document.createElement('div');
     root.id = 'gpt-message-rail';
     root.className = 'gmr-root gmr-inside-chat';
-    root.setAttribute('aria-label', 'Message/page indicator');
+    root.setAttribute('aria-label', '訊息導覽列');
     dotsContainer = document.createElement('div');
     dotsContainer.className = 'gmr-dots';
     let isDown = false;
@@ -212,7 +212,7 @@ function mapItemToDotIndex(itemIndex, dotCount, itemCount) {
 }
 function getDotLabel(node, itemIndex) {
     const mesId = node?.getAttribute('mesid');
-    const name = node?.getAttribute('ch_name') || node?.querySelector('.name_text')?.textContent?.trim() || 'Message';
+    const name = node?.getAttribute('ch_name') || node?.querySelector('.name_text')?.textContent?.trim() || '訊息';
     const text = node?.querySelector('.mes_text')?.textContent?.replace(/\s+/g, ' ').trim() || '';
     const clipped = text.length > 120 ? `${text.slice(0, 120)}…` : text;
     const promptNumber = Number.isFinite(Number(mesId)) ? Number(mesId) + 1 : itemIndex + 1;

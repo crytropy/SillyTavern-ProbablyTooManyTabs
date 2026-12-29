@@ -8,25 +8,25 @@ const PTMT_THEME_COLORS = [
     {
         property: '--ST-UI-Background-2',
         powerUserKey: 'ptmt_ui_background_2',
-        label: 'UI Background 2',
+        label: '介面背景 2',
         fallback: 'color-mix(in srgb, var(--ptmt-adaptive-quote) 10%, var(--ptmt-adaptive-em) 10%)',
     },
     {
         property: '--ST-TextBox-Background',
         powerUserKey: 'ptmt_textbox_background',
-        label: 'Text Box Background',
+        label: '輸入框背景',
         fallback: 'var(--black30a)',
     },
     {
         property: '--ST-Tabs-Color',
         powerUserKey: 'ptmt_tabs_color',
-        label: 'Tabs Color',
+        label: '分頁文字顏色',
         fallback: 'var(--ptmt-adaptive-em)',
     },
     {
         property: '--ST-Tabs-Background',
         powerUserKey: 'ptmt_tabs_background',
-        label: 'Tabs Background',
+        label: '分頁背景顏色',
         fallback: 'color-mix(in srgb, var(--ST-UI-Background), transparent 30%)',
     },
 ];
@@ -362,7 +362,7 @@ function getActiveBackgroundUrl() {
 async function loadBackgroundImage() {
     const url = getActiveBackgroundUrl();
     if (!url)
-        throw new Error('No active background image found.');
+        throw new Error('找不到目前使用中的背景圖片。');
     const img = new Image();
     img.crossOrigin = 'Anonymous';
     img.src = url;
@@ -375,7 +375,7 @@ async function applyImagePalette(button, loadImage, successMessage, warningPrefi
     const previousTitle = button.title;
     button.dataset.busy = 'true';
     button.classList.add('disabled');
-    button.title = 'Generating colors...';
+    button.title = '正在產生配色…';
     try {
         const img = await loadImage();
         const palette = buildSharedThemeFromImage(img, getSelectedPaletteProfile(), 14);
@@ -396,16 +396,16 @@ async function applyImagePalette(button, loadImage, successMessage, warningPrefi
     }
 }
 function applyBackgroundPalette(button) {
-    return applyImagePalette(button, loadBackgroundImage, 'Theme colors generated from background.', 'Failed to generate colors from background');
+    return applyImagePalette(button, loadBackgroundImage, '已從背景圖片產生主題配色。', 'Failed to generate colors from background');
 }
 async function loadCharacterPreviewImage() {
     const img = document.getElementById('avatar_load_preview');
     if (!img?.getAttribute('src'))
-        throw new Error('No character image found.');
+        throw new Error('找不到角色圖片。');
     if (!img.complete || !img.naturalWidth) {
         await new Promise((resolve, reject) => {
             img.addEventListener('load', resolve, { once: true });
-            img.addEventListener('error', () => reject(new Error('Character image failed to load.')), { once: true });
+            img.addEventListener('error', () => reject(new Error('角色圖片載入失敗。')), { once: true });
         });
     }
     if (typeof img.decode === 'function') {
@@ -414,7 +414,7 @@ async function loadCharacterPreviewImage() {
     return img;
 }
 function applyCharacterPalette(button) {
-    return applyImagePalette(button, loadCharacterPreviewImage, 'Theme colors generated from character image.', 'Failed to generate colors from character image');
+    return applyImagePalette(button, loadCharacterPreviewImage, '已從角色圖片產生主題配色。', 'Failed to generate colors from character image');
 }
 function syncPaletteProfileSelects(value) {
     for (const select of document.querySelectorAll('[data-ptmt-palette-profile-select="true"]')) {
@@ -476,8 +476,8 @@ function injectBackgroundPaletteButton() {
         retryInjection(injectBackgroundPaletteButton);
         return;
     }
-    const button = createPaletteButton('ptmt-bg-palette-button', 'Generate colors from background', applyBackgroundPalette);
-    const profileSelect = createPaletteProfileSelect('ptmt-bg-palette-profile', 'Background palette profile');
+    const button = createPaletteButton('ptmt-bg-palette-button', '從背景圖片產生配色', applyBackgroundPalette);
+    const profileSelect = createPaletteProfileSelect('ptmt-bg-palette-profile', '背景配色風格');
     title.insertAdjacentElement('afterend', button);
     button.insertAdjacentElement('afterend', profileSelect);
 }
@@ -492,12 +492,12 @@ function injectCharacterPaletteControls() {
     const header = document.createElement('h4');
     header.id = 'ptmt-char-palette-header';
     const title = document.createElement('span');
-    title.dataset.i18n = 'Character Palette';
-    title.textContent = 'Character Palette';
+    title.dataset.i18n = '角色配色產生器';
+    title.textContent = '角色配色產生器';
     const controls = document.createElement('span');
     controls.className = 'flex-container widthFitContent';
-    const button = createPaletteButton('ptmt-char-palette-button', 'Generate colors from character image', applyCharacterPalette);
-    const profileSelect = createPaletteProfileSelect('ptmt-char-palette-profile', 'Character palette profile');
+    const button = createPaletteButton('ptmt-char-palette-button', '從角色圖片產生配色', applyCharacterPalette);
+    const profileSelect = createPaletteProfileSelect('ptmt-char-palette-profile', '角色配色風格');
     controls.append(button, profileSelect);
     header.append(title, controls);
     colorizer.insertAdjacentElement('beforebegin', header);
